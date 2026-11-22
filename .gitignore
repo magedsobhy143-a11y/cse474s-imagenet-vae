@@ -1,0 +1,63 @@
+# ===== Data (never commit raw ImageNet or derived datasets) =====
+data/
+datasets/
+imagenet/
+ILSVRC/
+*.tar
+*.tar.gz
+*.tfrecord
+*.lmdb
+
+# ===== Images dumped during experiments =====
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.tiff
+*.webp
+# Figures that ARE part of results go in results/figures - re-add them explicitly:
+!results/figures/*.png
+!results/figures/*.jpg
+
+# ===== Model weights / checkpoints =====
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.onnx
+checkpoints/
+saved_models/
+weights/
+runs/
+!results/runs/
+
+# ===== Large array / cache files =====
+*.pkl
+*.pickle
+*.cache
+
+# ===== Colab / Drive artifacts =====
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+drive/
+content/drive/
+*.gdoc
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# ===== OS / editors =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
