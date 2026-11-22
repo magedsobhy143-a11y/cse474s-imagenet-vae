@@ -1,50 +1,41 @@
-# CSE474s - VAE on ImageNet (Team Project, Fall 2026)
+# Team T13: ImageNet subset (10 classes, 64x64)
 
-Private team repository for the CSE474s project: training and studying a Variational
-Autoencoder (VAE) and a VAE-GAN on a subset of ImageNet (ILSVRC / imagenet-1k).
+CSE474s Fall 2026. This repository part builds the dataset used by every other part of the project.
 
-**Keep this repository private until marks are published.**
+## Classes
+| Label | WordNet ID | Class |
+|---|---|---|
+| 0 | n01735189 | garter snake |
+| 1 | n02096585 | Boston bull |
+| 2 | n02097047 | miniature schnauzer |
+| 3 | n02119789 | kit fox |
+| 4 | n02128757 | snow leopard |
+| 5 | n03538406 | horse cart |
+| 6 | n04065272 | recreational vehicle |
+| 7 | n04235860 | sleeping bag |
+| 8 | n04501370 | turnstile |
+| 9 | n12998815 | agaric |
 
-## Repository layout
+## Preprocessing
+Each image is converted to RGB, center-cropped to a square (side = min(width, height)), and resized to 64x64 with bilinear interpolation. The same function is used for TRAIN, VAL and TEST.
 
-| Folder | Contents |
-|---|---|
-| `src/` | All source code (models, training, evaluation, data pipeline). |
-| `tests/` | Tests for the code in `src/`. |
-| `configs/` | Experiment configurations (`.yaml` / `.toml` / `.cfg` / `.ini`). |
-| `results/` | Result tables (CSV) and figures. |
-| `results/runs/` | One small JSON file per training run (including failed/abandoned runs; a resumed run updates the same file and adds up training time). Each record: member who ran it, commit hash, configuration and seed, GPU, training time, peak GPU memory, final metrics. Tables are generated from these files. |
-| `results/predictions.md` | Before each main study, commit what you expect and why, with the name of the member who wrote it. A wrong prediction is fine. |
-| `results/checkpoints.csv` | Lists every model used in the tables with its cloud-storage link and SHA-256 hash. Weights live in cloud storage, never in this repo. |
-| `notebooks/` | Jupyter / Colab notebooks. |
-| `report/` | Milestone reports as PDF (m1, m2). |
+## Splits
+- TRAIN+VAL: the 1,300 training images of each class (13,000 total). VAL is a stratified 10% (130 per class), seed 42. TRAIN has 11,700 images.
+- TEST: the 50 official ILSVRC-2012 validation images of each class (500 total), labels from LOC_val_solution.csv.
 
-## Dataset: rebuild, never commit
+## Rebuild the subset from the raw ImageNet files
+Accept the ImageNet terms of access, then attach the ImageNet Object Localization Challenge data to a Kaggle notebook (do not download it) and run:
 
-The dataset is **never committed** to this repository. ImageNet requires accepting its
-terms of access (noncommercial research and education) and must never be redistributed.
+    python src/build_subset.py --root /kaggle/input/competitions/imagenet-object-localization-challenge --out t13_subset.npz
 
-To rebuild the team's subset:
+The output file contains X_train, y_train, X_val, y_val, X_test, y_test, train_idx, val_idx, names and test_names. Images are never committed to this repository.
 
-1. Download the raw ImageNet files from your approved source (ILSVRC / imagenet-1k)
-   after accepting the terms of access.
-2. Place the raw files under `data/` (gitignored).
-3. Run the subset/split index script in `src/` (to be added) to regenerate the team's
-   class subset and the split index files.
+## Load the dataset
+    d = np.load("t13_subset.npz")
+    X_train, y_train = d["X_train"], d["y_train"]
 
-To reproduce one results table: run the table-generation script in `src/` (to be added);
-it reads the JSON run records in `results/runs/` and writes the CSV to `results/`.
+## Reproduce Table 1.1
+    python src/make_table_1_1.py --root <imagenet root> --npz t13_subset.npz --out table_1_1.csv
 
-## Commit conventions (assessed)
-
-- Each member commits **from their own GitHub account** with a **consistent name and
-  email** (including the GitHub no-reply address when committing from github.com or
-  Colab). Commit messages describe the change.
-- Commit **steadily, every week**. Activity is judged from the weekly chart; long
-  silences followed by large commits are discussed in the oral assessment.
-- **Never force-push.** Merge pull requests only with **"Create a merge commit"**
-  (squash and rebase merging are disabled in the repo settings). Do not delete a
-  branch before it is merged.
-- Keep data, images, and model checkpoints out of the repo (see `.gitignore`); link
-  large files from cloud storage.
-- Tag the submitted commits `m1-final` and `m2-final`.
+## Run the tests
+    T13_NPZ=t13_subset.npz python -m pytest tests -q
