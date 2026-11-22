@@ -61,3 +61,12 @@ env/
 Thumbs.db
 .vscode/
 .idea/
+
+# Additional archive, weights and uppercase image protections
+*.zip
+*.safetensors
+*.JPEG
+
+# Verified split indices only, never image arrays
+!results/splits/train_idx.npy
+!results/splits/val_idx.npy
