@@ -1,6 +1,6 @@
 {
   "run_id": "vae_lat128_b1_wu1_s0",
-  "member": "YOURNAME",
+  "member": "Tarek Elsawy",
   "config": {
     "latent": 128,
     "beta": 1.0,
@@ -28,5 +28,6 @@
   "status": "done",
   "sessions": 1,
   "commit": "paste_latest_commit_hash_here",
-  "gpu": "Tesla T4"
+  "gpu": "Tesla T4",
+  "member_note": "member was 'YOURNAME' (placeholder), corrected on 2026-11-29"
 }
