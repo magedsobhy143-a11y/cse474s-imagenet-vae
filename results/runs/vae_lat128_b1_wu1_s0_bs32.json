@@ -1,0 +1,32 @@
+{
+  "run_id": "vae_lat128_b1_wu1_s0_bs32",
+  "member": "Tarek Elsawy",
+  "config": {
+    "latent": 128,
+    "beta": 1.0,
+    "warmup": 1,
+    "warmup_epochs": 10,
+    "epochs": 60,
+    "bs": 32,
+    "lr": 0.001,
+    "seed": 0,
+    "member": "Tarek Elsawy",
+    "npz": "/content/t13_subset.npz",
+    "ckpt_dir": "/content/drive/MyDrive/CSE474s - ImageNet VAE/checkpoints",
+    "run_id": "vae_lat128_b1_wu1_s0_bs32"
+  },
+  "seed": 0,
+  "train_time_s": 173.3017337322235,
+  "peak_mem_mb": 2438.4833984375,
+  "metrics": {
+    "val_recon_mse": 0.013257635556734525,
+    "val_recon_sse": 187.5137915978065,
+    "val_kl": 72.61814058743991,
+    "val_neg_elbo": 260.1319321852464,
+    "active_units": 128
+  },
+  "status": "done",
+  "sessions": 1,
+  "commit": "61eb8ad",
+  "gpu": "Tesla T4"
+}
