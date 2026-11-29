@@ -1,15 +1,13 @@
 # Predictions
 
-Before the team runs each main study (the VAE settings, label efficiency, the three
-advanced classifiers, the optimiser study, VAE versus VAE-GAN, and generated images as
-training data), commit here **what you expect and why**, with the name of the member
-who wrote it. A wrong prediction is fine - the point is to reason about the experiment
-before seeing its results.
+## VAE settings study
+Written by: YOUR NAME, DATE
 
-## Template
+Default: latent size 128, beta 1, KL warm-up on.
 
-### <Study name> - <date>
-- **Written by:** <member name>
-- **Expectation:** <what you predict will happen>
-- **Why:** <reasoning>
-- **Outcome (filled in after the run):** <what actually happened>
+- A smaller latent size (e.g. 32) will have fewer active units but a
+  similar reconstruction error.
+- A larger beta will give blurrier reconstructions, fewer active units
+  and a lower KL term.
+- KL warm-up off with beta 1 risks posterior collapse early in training,
+  with many inactive units.
