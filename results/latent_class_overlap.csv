@@ -1,0 +1,46 @@
+class_a,class_b,centroid_distance,confusions_a_to_b,confusions_b_to_a,total_confusion
+garter snake,kit fox,1.2287515569899765,41,40,81
+garter snake,snow leopard,1.346348315843102,12,49,61
+garter snake,turnstile,1.1533602251384367,8,45,53
+miniature schnauzer,kit fox,1.4939346239784093,39,12,51
+kit fox,agaric,2.0169978505583934,0,48,48
+Boston bull,kit fox,1.7309095088990427,39,7,46
+garter snake,horse cart,1.706388055782012,0,45,45
+kit fox,sleeping bag,1.823783496409009,1,38,39
+kit fox,snow leopard,1.5139193820373202,6,31,37
+kit fox,horse cart,1.91646297098652,0,34,34
+garter snake,recreational vehicle,2.269881388369612,0,33,33
+garter snake,sleeping bag,1.332432577628475,3,30,33
+sleeping bag,turnstile,1.3238174267116316,17,14,31
+garter snake,agaric,2.272368531307845,4,27,31
+kit fox,turnstile,1.7113776840978374,5,26,31
+garter snake,miniature schnauzer,1.0865618453000265,2,28,30
+miniature schnauzer,snow leopard,1.3188415405132488,19,8,27
+Boston bull,snow leopard,1.4920162388891778,24,2,26
+kit fox,recreational vehicle,2.5639249254257654,1,25,26
+garter snake,Boston bull,1.267829191831722,5,20,25
+snow leopard,turnstile,1.3401127453392543,9,12,21
+snow leopard,sleeping bag,1.4026391127623035,10,9,19
+snow leopard,recreational vehicle,2.213778988427797,0,18,18
+miniature schnauzer,sleeping bag,1.3165079349909192,13,4,17
+Boston bull,turnstile,1.496301482377729,11,6,17
+Boston bull,sleeping bag,1.4225922565445477,11,4,15
+Boston bull,miniature schnauzer,1.1268324656185005,10,5,15
+recreational vehicle,turnstile,1.9133675360647027,13,1,14
+miniature schnauzer,horse cart,1.7614165684616645,1,12,13
+miniature schnauzer,turnstile,1.298000482463518,6,6,12
+snow leopard,horse cart,2.0283980138735362,0,12,12
+horse cart,recreational vehicle,2.4542868935600173,2,8,10
+miniature schnauzer,recreational vehicle,2.3397860476089845,2,7,9
+miniature schnauzer,agaric,2.586783997423984,3,6,9
+recreational vehicle,sleeping bag,2.184153837105614,7,2,9
+Boston bull,horse cart,2.168930192696412,5,3,8
+horse cart,sleeping bag,1.781284105344266,6,1,7
+turnstile,agaric,2.5885813874997714,1,5,6
+sleeping bag,agaric,2.778629600698092,5,1,6
+Boston bull,agaric,2.5937652873783312,4,2,6
+horse cart,turnstile,1.821769914959814,3,2,5
+Boston bull,recreational vehicle,2.480240982023122,0,5,5
+snow leopard,agaric,2.617351525693763,1,2,3
+horse cart,agaric,2.8899922929035915,2,1,3
+recreational vehicle,agaric,3.3815518236101347,0,0,0
