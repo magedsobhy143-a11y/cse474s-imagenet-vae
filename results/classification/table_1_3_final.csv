@@ -1,0 +1,6 @@
+Model,Parameters,Val Accuracy (%),Val Macro-F1 (%),Test Accuracy (%),Test Macro-F1 (%),Training Time (s),Peak GPU Memory (MB),Inference (ms/image)
+Linear Probe,2570,46.8462,46.1461,45.0,44.2735,2.08638,361.37,0.00082
+MLP Probe,34186,52.6154,52.125,49.4,48.777,2.44312,362.17,0.00236
+Fine-tuned Encoder,2791338,72.5385,72.2419,70.8,70.5636,18.70918,319.35,0.05624
+Supervised Baseline,2791338,72.6923,72.4997,72.8,72.5577,18.93008,330.01,0.0348
+ResNet-18,11181642,98.1538,98.1451,97.8,97.7887,415.78007,1916.42,0.97993

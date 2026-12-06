@@ -70,3 +70,28 @@ Thumbs.db
 # Verified split indices only, never image arrays
 !results/splits/train_idx.npy
 !results/splits/val_idx.npy
+
+# ===== Classification results to publish =====
+!results/classification/confusion_matrix_test.png
+
+# Selected best model checkpoints only
+!results/classification/finetuned_encoder/
+!results/classification/finetuned_encoder/checkpoints/
+!results/classification/finetuned_encoder/checkpoints/trial_1.pt
+
+!results/classification/supervised_baseline/
+!results/classification/supervised_baseline/checkpoints/
+!results/classification/supervised_baseline/checkpoints/trial_1.pt
+
+!results/classification/resnet18/
+!results/classification/resnet18/checkpoints/
+!results/classification/resnet18/checkpoints/best_resnet18.pt
+
+!results/classification/probe_checkpoints/
+!results/classification/probe_checkpoints/linear_probe.pt
+!results/classification/probe_checkpoints/mlp_probe.pt
+
+# Allow directories containing selected classification checkpoints
+!results/classification/finetuned_encoder/checkpoints/
+!results/classification/supervised_baseline/checkpoints/
+!results/classification/resnet18/checkpoints/
