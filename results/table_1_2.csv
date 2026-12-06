@@ -1,7 +1,7 @@
 run,latent,beta,warmup,epochs,recon_mse,kl,neg_elbo,active,active_pct,time_min,peak_mem_mb,member,status,chosen
 vae_lat128_b0.25_wu1_s0,128,0.25,on,60,0.01065,168.4,312.3,128,100,2.5,2441,Tarek Elsawy,done,
 vae_lat128_b1_wu0_s0,128,1.0,off,60,0.01339,69.9,259.9,128,100,2.5,2441,Tarek Elsawy,done,
-vae_lat128_b1_wu1_s0,128,1.0,on,60,0.01322,71.6,261.0,127,99,2.4,2441,Tarek Elsawy,done,★
+vae_lat128_b1_wu1_s0,128,1.0,on,60,0.01322,71.6,261.0,127,99,2.4,2441,Tarek Elsawy,done,
 vae_lat128_b4_wu1_s0,128,4.0,on,60,0.01994,23.4,305.8,80,62,2.4,2441,Tarek Elsawy,done,
-vae_lat256_b1_wu1_s0,256,1.0,on,60,0.01317,70.8,258.4,252,98,2.7,2466,Tarek Elsawy,done,
+vae_lat256_b1_wu1_s0,256,1.0,on,60,0.01317,70.8,258.4,252,98,2.7,2466,Tarek Elsawy,done,★
 vae_lat32_b1_wu1_s0,32,1.0,on,60,0.01944,48.5,301.2,32,100,2.3,2422,Tarek Elsawy,done,
