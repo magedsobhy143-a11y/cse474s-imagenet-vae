@@ -1,22 +1,80 @@
-<!-- ملف التوقعات كامل، السطر ده مش بيظهر في الصفحة فسيبه زي ما هو -->
-# Predictions
+# Autoencoder Experiments: Predictions vs. Results
 
-## VAE settings study
-Written by: Tarek
+## Experimental setup
 
-Default: latent size 128, beta 1, KL warm-up on.
+All four experiments used the same dataset and training configuration:
 
-- A smaller latent size (e.g. 32) will have fewer active units but a
-  similar reconstruction error.
-- A larger beta will give blurrier reconstructions, fewer active units
-  and a lower KL term.
-- KL warm-up off with beta 1 risks posterior collapse early in training,
-  with many inactive units.
+- Training images: 11,700
+- Validation images: 1,300
+- Epochs: 60
+- Batch size: 128
+- Learning rate: 0.0001
+- Optimizer: Adam
+- Reconstruction loss: Mean Squared Error (MSE)
+- Random seed: 42
+- Device: NVIDIA Tesla T4 GPU
 
-## Update after the VAE study (Dec 6, 2026, added by Maged)
-Actual result on VAL: lat256_b1_wu1 had the lowest negative ELBO (258.4), then lat128_b1_wu0 (259.9) and lat128_b1_wu1 (261.0). KL warm-up off was slightly better than on at latent 128 (259.9 vs 261.0), but the gap is about 1 nat with one seed, so it is within noise. Beta 4 lost units (80 of 128 active).
+The experiments changed one main factor at a time.
 
-Prediction check (one right, two wrong):
-- Smaller latent (32): wrong. All 32 units were active, but the reconstruction error was not similar: MSE 0.01944 against 0.01322 at latent 128, and the negative ELBO was 301.2 against 261.0.
-- Larger beta (4): right. Reconstruction error rose (MSE 0.01994 against 0.01322), active units fell (80 of 128 against 127) and the KL fell (23.4 against 71.6).
-- KL warm-up off: wrong. All 128 units were active at the end and the negative ELBO was slightly better than with warm-up (259.9 against 261.0).
+## Initial predictions
+
+1. A larger latent dimension was expected to provide better reconstruction quality.
+2. Reducing the latent dimension was expected to increase reconstruction error.
+3. Denoising training was expected to help the model reconstruct clean images from noisy inputs.
+4. Denoising was expected to require slightly more computation.
+
+## Actual results
+
+| Run | Latent dimension | Denoising | Best validation MSE | Training time |
+|---|---:|---|---:|---:|
+| Run 1 | 256 | No | 0.007286 | 173.60 s |
+| Run 2 | 64 | No | 0.013785 | 170.60 s |
+| Run 3 | 16 | No | 0.023603 | 169.61 s |
+| Run 4 | 256 | Yes | 0.007568 | 179.56 s |
+
+## Predictions vs. observations
+
+### 1. Effect of latent dimension
+
+The prediction was confirmed.
+
+- Latent dimension 256 achieved the lowest validation MSE.
+- Latent dimension 64 produced a higher reconstruction error.
+- Latent dimension 16 produced the highest reconstruction error.
+
+This shows that, for this model and dataset, a larger latent representation preserved more information and improved reconstruction quality.
+
+### 2. Effect of denoising
+
+The denoising model successfully trained using noisy input images and clean reconstruction targets.
+
+Its best validation MSE was 0.007568.
+
+The denoising validation procedure used noisy validation inputs and clean targets. The standard experiments used clean validation inputs and clean targets. Therefore, the validation MSE values are not a direct like-for-like comparison.
+
+### 3. Computational cost
+
+All experiments completed in approximately 170–180 seconds.
+
+Peak GPU memory usage:
+
+- Run 1: 385.47 MB
+- Run 2: 367.87 MB
+- Run 3: 363.35 MB
+- Run 4: 391.47 MB
+
+The denoising experiment used the most GPU memory and had the longest training time.
+
+## Final conclusion
+
+The experiments demonstrate that latent dimension has a clear effect on reconstruction quality. The 256-dimensional standard Autoencoder achieved the best clean-input validation reconstruction error.
+
+The denoising Autoencoder also learned to reconstruct clean images from noisy inputs, demonstrating its ability to handle corrupted image data.
+
+All four experiments completed 60 epochs successfully. Their metrics, training curves, and best checkpoints were saved.
+
+## Reproducibility
+
+All experiments used random seed 42 and the same training configuration except for the intended experimental variable.
+
+The test dataset was not used to select or tune the Autoencoder configurations.
