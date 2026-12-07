@@ -1,0 +1,12 @@
+{
+    "model": "Run 1",
+    "latent_dimension": 256,
+    "validation_images": 1300,
+    "classes": 10,
+    "nearest_neighbors_k": 15,
+    "different_class_neighbor_rate": 0.8406666666666668,
+    "top_overlapping_pair": [
+        "Garter snake",
+        "Kit fox"
+    ]
+}

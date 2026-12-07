@@ -1,0 +1,20 @@
+{
+    "config": {
+        "run_id": "ae_run4_denoising_latent256",
+        "member": "Ahmed",
+        "latent": 256,
+        "epochs": 60,
+        "batch_size": 128,
+        "learning_rate": 0.0001,
+        "seed": 42,
+        "denoising": true,
+        "noise_std": 0.1,
+        "device": "cuda"
+    },
+    "best_validation_mse": 0.007568378265087421,
+    "final_training_mse": 0.00717777815575783,
+    "final_validation_mse": 0.007777338658387844,
+    "total_training_time_seconds": 179.56159591674805,
+    "peak_gpu_memory_mb": 391.46630859375,
+    "epochs_completed": 60
+}

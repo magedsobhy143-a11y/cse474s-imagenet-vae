@@ -1,0 +1,20 @@
+{
+    "config": {
+        "run_id": "ae_run1_latent256",
+        "member": "Ahmed",
+        "latent": 256,
+        "epochs": 60,
+        "batch_size": 128,
+        "learning_rate": 0.0001,
+        "seed": 42,
+        "denoising": false,
+        "noise_std": 0.0,
+        "device": "cuda"
+    },
+    "best_validation_mse": 0.007285644400578279,
+    "final_training_mse": 0.006880379070360691,
+    "final_validation_mse": 0.007285644400578279,
+    "total_training_time_seconds": 173.60272693634033,
+    "peak_gpu_memory_mb": 385.46630859375,
+    "epochs_completed": 60
+}
