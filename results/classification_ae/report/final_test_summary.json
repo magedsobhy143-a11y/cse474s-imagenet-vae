@@ -1,0 +1,74 @@
+[
+    {
+        "experiment": "Frozen Linear Probe 100%",
+        "number_of_seeds": 1,
+        "test_accuracy_mean": 0.37,
+        "test_accuracy_std": 0.0,
+        "test_macro_f1_mean": 0.35857522544943077,
+        "test_macro_f1_std": 0.0,
+        "test_loss_mean": 1.8149844970703124
+    },
+    {
+        "experiment": "Frozen Linear Probe 10%",
+        "number_of_seeds": 3,
+        "test_accuracy_mean": 0.34800000000000003,
+        "test_accuracy_std": 0.01058300524425834,
+        "test_macro_f1_mean": 0.3384992694845117,
+        "test_macro_f1_std": 0.014389200151727078,
+        "test_loss_mean": 1.9231109822591146
+    },
+    {
+        "experiment": "Frozen MLP Probe 100%",
+        "number_of_seeds": 1,
+        "test_accuracy_mean": 0.438,
+        "test_accuracy_std": 0.0,
+        "test_macro_f1_mean": 0.4326897113735703,
+        "test_macro_f1_std": 0.0,
+        "test_loss_mean": 1.6164781188964843
+    },
+    {
+        "experiment": "Fine-tuned AE 100%",
+        "number_of_seeds": 3,
+        "test_accuracy_mean": 0.6853333333333333,
+        "test_accuracy_std": 0.012220201853215524,
+        "test_macro_f1_mean": 0.6833954305006827,
+        "test_macro_f1_std": 0.011513427404543171,
+        "test_loss_mean": 0.9962427215576172
+    },
+    {
+        "experiment": "Fine-tuned AE 10%",
+        "number_of_seeds": 3,
+        "test_accuracy_mean": 0.48466666666666663,
+        "test_accuracy_std": 0.025006665778014726,
+        "test_macro_f1_mean": 0.48418524356654075,
+        "test_macro_f1_std": 0.024222425894505153,
+        "test_loss_mean": 1.6813256123860676
+    },
+    {
+        "experiment": "Supervised Baseline 100%",
+        "number_of_seeds": 3,
+        "test_accuracy_mean": 0.6966666666666667,
+        "test_accuracy_std": 0.006429100507328643,
+        "test_macro_f1_mean": 0.6972864232318668,
+        "test_macro_f1_std": 0.0065458165258242725,
+        "test_loss_mean": 0.9312310689290365
+    },
+    {
+        "experiment": "Supervised Baseline 10%",
+        "number_of_seeds": 3,
+        "test_accuracy_mean": 0.45,
+        "test_accuracy_std": 0.05737595315112423,
+        "test_macro_f1_mean": 0.4416071162945456,
+        "test_macro_f1_std": 0.05773623082624049,
+        "test_loss_mean": 1.883814707438151
+    },
+    {
+        "experiment": "ImageNet ResNet18 100%",
+        "number_of_seeds": 3,
+        "test_accuracy_mean": 0.9739999999999999,
+        "test_accuracy_std": 0.0034641016151377574,
+        "test_macro_f1_mean": 0.9740510872241489,
+        "test_macro_f1_std": 0.0034309193141447516,
+        "test_loss_mean": 0.08008778365453084
+    }
+]
