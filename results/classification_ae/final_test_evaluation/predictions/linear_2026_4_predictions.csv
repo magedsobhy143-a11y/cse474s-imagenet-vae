@@ -1,0 +1,501 @@
+sample_index,true_label,true_class,predicted_label,predicted_class,confidence,correct
+0,0,Garter snake,8,Turnstile,0.2696958,False
+1,6,Recreational vehicle,6,Recreational vehicle,0.65516114,True
+2,2,Miniature schnauzer,7,Sleeping bag,0.2528402,False
+3,4,Snow leopard,8,Turnstile,0.22613926,False
+4,4,Snow leopard,6,Recreational vehicle,0.28279045,False
+5,1,Boston bull,2,Miniature schnauzer,0.30070913,False
+6,2,Miniature schnauzer,8,Turnstile,0.17889684,False
+7,9,Agaric mushroom,9,Agaric mushroom,0.2980554,True
+8,5,Horse cart,5,Horse cart,0.42679214,True
+9,3,Kit fox,4,Snow leopard,0.30222854,False
+10,0,Garter snake,5,Horse cart,0.2602307,False
+11,6,Recreational vehicle,6,Recreational vehicle,0.39325997,True
+12,3,Kit fox,3,Kit fox,0.1982174,True
+13,1,Boston bull,0,Garter snake,0.24500193,False
+14,0,Garter snake,7,Sleeping bag,0.2568444,False
+15,4,Snow leopard,4,Snow leopard,0.24768575,True
+16,7,Sleeping bag,8,Turnstile,0.2422375,False
+17,6,Recreational vehicle,8,Turnstile,0.30028582,False
+18,5,Horse cart,2,Miniature schnauzer,0.38211942,False
+19,8,Turnstile,9,Agaric mushroom,0.23342876,False
+20,8,Turnstile,8,Turnstile,0.37417808,True
+21,8,Turnstile,0,Garter snake,0.22096597,False
+22,2,Miniature schnauzer,6,Recreational vehicle,0.28231233,False
+23,8,Turnstile,5,Horse cart,0.30238625,False
+24,6,Recreational vehicle,4,Snow leopard,0.33093703,False
+25,3,Kit fox,0,Garter snake,0.36852795,False
+26,9,Agaric mushroom,9,Agaric mushroom,0.98383176,True
+27,1,Boston bull,2,Miniature schnauzer,0.369307,False
+28,0,Garter snake,8,Turnstile,0.22169296,False
+29,8,Turnstile,0,Garter snake,0.25899944,False
+30,4,Snow leopard,5,Horse cart,0.2528575,False
+31,4,Snow leopard,0,Garter snake,0.25111192,False
+32,4,Snow leopard,6,Recreational vehicle,0.36028442,False
+33,0,Garter snake,3,Kit fox,0.32209593,False
+34,6,Recreational vehicle,5,Horse cart,0.31008813,False
+35,8,Turnstile,6,Recreational vehicle,0.55500406,False
+36,3,Kit fox,9,Agaric mushroom,0.19263019,False
+37,8,Turnstile,4,Snow leopard,0.4040156,False
+38,2,Miniature schnauzer,8,Turnstile,0.25919712,False
+39,0,Garter snake,1,Boston bull,0.4001361,False
+40,5,Horse cart,5,Horse cart,0.35861847,True
+41,8,Turnstile,5,Horse cart,0.32802993,False
+42,0,Garter snake,3,Kit fox,0.42155135,False
+43,1,Boston bull,1,Boston bull,0.2691957,True
+44,5,Horse cart,7,Sleeping bag,0.44025758,False
+45,0,Garter snake,3,Kit fox,0.3121729,False
+46,1,Boston bull,4,Snow leopard,0.28405735,False
+47,7,Sleeping bag,0,Garter snake,0.17097734,False
+48,7,Sleeping bag,2,Miniature schnauzer,0.24960288,False
+49,4,Snow leopard,6,Recreational vehicle,0.22753334,False
+50,2,Miniature schnauzer,7,Sleeping bag,0.4652207,False
+51,7,Sleeping bag,4,Snow leopard,0.39486635,False
+52,6,Recreational vehicle,6,Recreational vehicle,0.8784719,True
+53,8,Turnstile,0,Garter snake,0.46048862,False
+54,1,Boston bull,1,Boston bull,0.24900843,True
+55,1,Boston bull,3,Kit fox,0.19301456,False
+56,1,Boston bull,4,Snow leopard,0.23393242,False
+57,4,Snow leopard,4,Snow leopard,0.29636282,True
+58,4,Snow leopard,4,Snow leopard,0.30803058,True
+59,1,Boston bull,1,Boston bull,0.62255025,True
+60,7,Sleeping bag,6,Recreational vehicle,0.23254113,False
+61,6,Recreational vehicle,4,Snow leopard,0.33007753,False
+62,3,Kit fox,3,Kit fox,0.3861105,True
+63,4,Snow leopard,8,Turnstile,0.21788771,False
+64,9,Agaric mushroom,9,Agaric mushroom,0.6106975,True
+65,4,Snow leopard,7,Sleeping bag,0.2050879,False
+66,5,Horse cart,5,Horse cart,0.338886,True
+67,0,Garter snake,2,Miniature schnauzer,0.3185832,False
+68,3,Kit fox,3,Kit fox,0.35487413,True
+69,3,Kit fox,1,Boston bull,0.19008923,False
+70,1,Boston bull,4,Snow leopard,0.2660801,False
+71,5,Horse cart,2,Miniature schnauzer,0.3487523,False
+72,7,Sleeping bag,6,Recreational vehicle,0.7817578,False
+73,4,Snow leopard,4,Snow leopard,0.311203,True
+74,0,Garter snake,9,Agaric mushroom,0.2642382,False
+75,7,Sleeping bag,4,Snow leopard,0.2942501,False
+76,9,Agaric mushroom,9,Agaric mushroom,0.6178382,True
+77,2,Miniature schnauzer,2,Miniature schnauzer,0.21443665,True
+78,9,Agaric mushroom,9,Agaric mushroom,0.5234975,True
+79,4,Snow leopard,7,Sleeping bag,0.34948802,False
+80,8,Turnstile,9,Agaric mushroom,0.26409885,False
+81,5,Horse cart,6,Recreational vehicle,0.33928204,False
+82,3,Kit fox,4,Snow leopard,0.2691395,False
+83,4,Snow leopard,4,Snow leopard,0.22578004,True
+84,9,Agaric mushroom,9,Agaric mushroom,0.6577788,True
+85,9,Agaric mushroom,5,Horse cart,0.22203784,False
+86,7,Sleeping bag,0,Garter snake,0.2476372,False
+87,7,Sleeping bag,7,Sleeping bag,0.36094397,True
+88,0,Garter snake,0,Garter snake,0.23829114,True
+89,0,Garter snake,0,Garter snake,0.22138315,True
+90,8,Turnstile,1,Boston bull,0.29908302,False
+91,3,Kit fox,3,Kit fox,0.36250785,True
+92,2,Miniature schnauzer,7,Sleeping bag,0.27165356,False
+93,2,Miniature schnauzer,6,Recreational vehicle,0.2155163,False
+94,9,Agaric mushroom,9,Agaric mushroom,0.93764794,True
+95,3,Kit fox,3,Kit fox,0.37828523,True
+96,2,Miniature schnauzer,1,Boston bull,0.2703003,False
+97,2,Miniature schnauzer,8,Turnstile,0.70612407,False
+98,8,Turnstile,9,Agaric mushroom,0.3017978,False
+99,3,Kit fox,3,Kit fox,0.34711245,True
+100,0,Garter snake,3,Kit fox,0.42309448,False
+101,3,Kit fox,9,Agaric mushroom,0.396157,False
+102,9,Agaric mushroom,9,Agaric mushroom,0.20873806,True
+103,7,Sleeping bag,9,Agaric mushroom,0.39400187,False
+104,9,Agaric mushroom,9,Agaric mushroom,0.41731918,True
+105,0,Garter snake,1,Boston bull,0.22231315,False
+106,3,Kit fox,1,Boston bull,0.3438119,False
+107,1,Boston bull,2,Miniature schnauzer,0.33274665,False
+108,1,Boston bull,2,Miniature schnauzer,0.71548045,False
+109,6,Recreational vehicle,1,Boston bull,0.2466748,False
+110,4,Snow leopard,5,Horse cart,0.17677836,False
+111,2,Miniature schnauzer,4,Snow leopard,0.37433067,False
+112,0,Garter snake,0,Garter snake,0.19379203,True
+113,0,Garter snake,3,Kit fox,0.17272845,False
+114,1,Boston bull,5,Horse cart,0.41026208,False
+115,5,Horse cart,2,Miniature schnauzer,0.2796692,False
+116,6,Recreational vehicle,4,Snow leopard,0.7154892,False
+117,1,Boston bull,7,Sleeping bag,0.35701528,False
+118,4,Snow leopard,4,Snow leopard,0.2543853,True
+119,8,Turnstile,0,Garter snake,0.3286128,False
+120,2,Miniature schnauzer,2,Miniature schnauzer,0.43532723,True
+121,8,Turnstile,7,Sleeping bag,0.3134413,False
+122,9,Agaric mushroom,9,Agaric mushroom,0.22053653,True
+123,8,Turnstile,6,Recreational vehicle,0.38173032,False
+124,0,Garter snake,0,Garter snake,0.31502676,True
+125,5,Horse cart,6,Recreational vehicle,0.30461222,False
+126,3,Kit fox,3,Kit fox,0.58451986,True
+127,1,Boston bull,5,Horse cart,0.23857988,False
+128,6,Recreational vehicle,2,Miniature schnauzer,0.24266568,False
+129,4,Snow leopard,8,Turnstile,0.32052913,False
+130,1,Boston bull,2,Miniature schnauzer,0.45335543,False
+131,7,Sleeping bag,5,Horse cart,0.4115198,False
+132,8,Turnstile,5,Horse cart,0.4942396,False
+133,9,Agaric mushroom,0,Garter snake,0.53358036,False
+134,4,Snow leopard,2,Miniature schnauzer,0.24755456,False
+135,5,Horse cart,5,Horse cart,0.5918827,True
+136,0,Garter snake,9,Agaric mushroom,0.5393411,False
+137,9,Agaric mushroom,9,Agaric mushroom,0.82940596,True
+138,6,Recreational vehicle,5,Horse cart,0.6972013,False
+139,5,Horse cart,7,Sleeping bag,0.22464687,False
+140,7,Sleeping bag,7,Sleeping bag,0.23884429,True
+141,5,Horse cart,9,Agaric mushroom,0.26322067,False
+142,6,Recreational vehicle,6,Recreational vehicle,0.39483634,True
+143,4,Snow leopard,2,Miniature schnauzer,0.3748608,False
+144,9,Agaric mushroom,9,Agaric mushroom,0.96336126,True
+145,6,Recreational vehicle,4,Snow leopard,0.34856993,False
+146,8,Turnstile,7,Sleeping bag,0.21171731,False
+147,6,Recreational vehicle,6,Recreational vehicle,0.64743096,True
+148,9,Agaric mushroom,9,Agaric mushroom,0.86121786,True
+149,6,Recreational vehicle,6,Recreational vehicle,0.7925203,True
+150,5,Horse cart,0,Garter snake,0.33291742,False
+151,8,Turnstile,0,Garter snake,0.38015717,False
+152,6,Recreational vehicle,6,Recreational vehicle,0.8056555,True
+153,1,Boston bull,7,Sleeping bag,0.27091882,False
+154,0,Garter snake,2,Miniature schnauzer,0.2610266,False
+155,7,Sleeping bag,7,Sleeping bag,0.4626148,True
+156,8,Turnstile,0,Garter snake,0.22543,False
+157,7,Sleeping bag,7,Sleeping bag,0.42624035,True
+158,1,Boston bull,8,Turnstile,0.3198868,False
+159,1,Boston bull,2,Miniature schnauzer,0.26955685,False
+160,6,Recreational vehicle,6,Recreational vehicle,0.7303846,True
+161,3,Kit fox,9,Agaric mushroom,0.49465677,False
+162,9,Agaric mushroom,9,Agaric mushroom,0.8695575,True
+163,2,Miniature schnauzer,3,Kit fox,0.2518971,False
+164,1,Boston bull,2,Miniature schnauzer,0.28680155,False
+165,5,Horse cart,2,Miniature schnauzer,0.2280089,False
+166,2,Miniature schnauzer,6,Recreational vehicle,0.6314511,False
+167,9,Agaric mushroom,9,Agaric mushroom,0.38036978,True
+168,1,Boston bull,0,Garter snake,0.39943895,False
+169,1,Boston bull,7,Sleeping bag,0.45166194,False
+170,1,Boston bull,7,Sleeping bag,0.24104254,False
+171,3,Kit fox,7,Sleeping bag,0.23526253,False
+172,0,Garter snake,0,Garter snake,0.24175967,True
+173,9,Agaric mushroom,9,Agaric mushroom,0.80228144,True
+174,9,Agaric mushroom,4,Snow leopard,0.24913613,False
+175,5,Horse cart,0,Garter snake,0.17245904,False
+176,9,Agaric mushroom,7,Sleeping bag,0.18029225,False
+177,0,Garter snake,7,Sleeping bag,0.48363772,False
+178,3,Kit fox,3,Kit fox,0.20252703,True
+179,9,Agaric mushroom,3,Kit fox,0.2848451,False
+180,3,Kit fox,3,Kit fox,0.20015436,True
+181,5,Horse cart,5,Horse cart,0.32269403,True
+182,6,Recreational vehicle,6,Recreational vehicle,0.38822022,True
+183,2,Miniature schnauzer,7,Sleeping bag,0.5705745,False
+184,8,Turnstile,7,Sleeping bag,0.21212208,False
+185,6,Recreational vehicle,6,Recreational vehicle,0.45533156,True
+186,8,Turnstile,0,Garter snake,0.17665315,False
+187,7,Sleeping bag,7,Sleeping bag,0.3265702,True
+188,4,Snow leopard,1,Boston bull,0.17207411,False
+189,9,Agaric mushroom,9,Agaric mushroom,0.6722401,True
+190,1,Boston bull,4,Snow leopard,0.35617507,False
+191,1,Boston bull,1,Boston bull,0.46772158,True
+192,7,Sleeping bag,4,Snow leopard,0.4919787,False
+193,7,Sleeping bag,7,Sleeping bag,0.41225696,True
+194,3,Kit fox,9,Agaric mushroom,0.15109152,False
+195,9,Agaric mushroom,9,Agaric mushroom,0.8113022,True
+196,2,Miniature schnauzer,1,Boston bull,0.36294422,False
+197,3,Kit fox,9,Agaric mushroom,0.19621265,False
+198,6,Recreational vehicle,6,Recreational vehicle,0.41254735,True
+199,0,Garter snake,0,Garter snake,0.28436637,True
+200,3,Kit fox,0,Garter snake,0.2698807,False
+201,7,Sleeping bag,4,Snow leopard,0.29506198,False
+202,3,Kit fox,5,Horse cart,0.331226,False
+203,2,Miniature schnauzer,7,Sleeping bag,0.17125566,False
+204,7,Sleeping bag,2,Miniature schnauzer,0.31421208,False
+205,8,Turnstile,5,Horse cart,0.2679073,False
+206,8,Turnstile,8,Turnstile,0.6339864,True
+207,7,Sleeping bag,1,Boston bull,0.34566468,False
+208,7,Sleeping bag,8,Turnstile,0.496292,False
+209,7,Sleeping bag,5,Horse cart,0.22033828,False
+210,6,Recreational vehicle,6,Recreational vehicle,0.33160472,True
+211,4,Snow leopard,4,Snow leopard,0.42486286,True
+212,4,Snow leopard,2,Miniature schnauzer,0.45752352,False
+213,7,Sleeping bag,7,Sleeping bag,0.6122489,True
+214,4,Snow leopard,4,Snow leopard,0.26475868,True
+215,0,Garter snake,9,Agaric mushroom,0.57700187,False
+216,5,Horse cart,5,Horse cart,0.3531883,True
+217,2,Miniature schnauzer,0,Garter snake,0.18722676,False
+218,7,Sleeping bag,3,Kit fox,0.24284977,False
+219,8,Turnstile,0,Garter snake,0.30878893,False
+220,6,Recreational vehicle,6,Recreational vehicle,0.33181894,True
+221,7,Sleeping bag,7,Sleeping bag,0.5298741,True
+222,6,Recreational vehicle,6,Recreational vehicle,0.7749168,True
+223,3,Kit fox,9,Agaric mushroom,0.71761054,False
+224,3,Kit fox,5,Horse cart,0.48786837,False
+225,6,Recreational vehicle,4,Snow leopard,0.21714509,False
+226,2,Miniature schnauzer,8,Turnstile,0.31330356,False
+227,7,Sleeping bag,0,Garter snake,0.18706198,False
+228,0,Garter snake,2,Miniature schnauzer,0.18129878,False
+229,1,Boston bull,1,Boston bull,0.35302725,True
+230,3,Kit fox,5,Horse cart,0.2740593,False
+231,6,Recreational vehicle,7,Sleeping bag,0.24807297,False
+232,3,Kit fox,9,Agaric mushroom,0.20572627,False
+233,1,Boston bull,5,Horse cart,0.833327,False
+234,4,Snow leopard,6,Recreational vehicle,0.26230332,False
+235,5,Horse cart,5,Horse cart,0.3233153,True
+236,6,Recreational vehicle,4,Snow leopard,0.3719003,False
+237,8,Turnstile,8,Turnstile,0.34378684,True
+238,8,Turnstile,0,Garter snake,0.39950043,False
+239,2,Miniature schnauzer,5,Horse cart,0.31308782,False
+240,1,Boston bull,0,Garter snake,0.24877231,False
+241,9,Agaric mushroom,9,Agaric mushroom,0.9139768,True
+242,2,Miniature schnauzer,0,Garter snake,0.27293602,False
+243,7,Sleeping bag,7,Sleeping bag,0.46250007,True
+244,4,Snow leopard,7,Sleeping bag,0.20982227,False
+245,2,Miniature schnauzer,2,Miniature schnauzer,0.4703696,True
+246,0,Garter snake,0,Garter snake,0.28354985,True
+247,0,Garter snake,7,Sleeping bag,0.22746986,False
+248,2,Miniature schnauzer,3,Kit fox,0.2636923,False
+249,9,Agaric mushroom,8,Turnstile,0.2851612,False
+250,2,Miniature schnauzer,7,Sleeping bag,0.34284055,False
+251,3,Kit fox,1,Boston bull,0.26636916,False
+252,2,Miniature schnauzer,2,Miniature schnauzer,0.307196,True
+253,8,Turnstile,6,Recreational vehicle,0.30877712,False
+254,8,Turnstile,0,Garter snake,0.24503429,False
+255,3,Kit fox,4,Snow leopard,0.23495348,False
+256,4,Snow leopard,8,Turnstile,0.31614178,False
+257,7,Sleeping bag,7,Sleeping bag,0.39015207,True
+258,6,Recreational vehicle,6,Recreational vehicle,0.78594375,True
+259,1,Boston bull,7,Sleeping bag,0.56056195,False
+260,6,Recreational vehicle,6,Recreational vehicle,0.67047393,True
+261,1,Boston bull,2,Miniature schnauzer,0.36397654,False
+262,7,Sleeping bag,0,Garter snake,0.29193726,False
+263,3,Kit fox,8,Turnstile,0.3461965,False
+264,2,Miniature schnauzer,2,Miniature schnauzer,0.40679735,True
+265,0,Garter snake,2,Miniature schnauzer,0.26647595,False
+266,9,Agaric mushroom,3,Kit fox,0.15959068,False
+267,7,Sleeping bag,6,Recreational vehicle,0.47796375,False
+268,4,Snow leopard,5,Horse cart,0.2303168,False
+269,6,Recreational vehicle,6,Recreational vehicle,0.81444746,True
+270,5,Horse cart,2,Miniature schnauzer,0.23497012,False
+271,4,Snow leopard,4,Snow leopard,0.2591542,True
+272,7,Sleeping bag,1,Boston bull,0.30107778,False
+273,8,Turnstile,6,Recreational vehicle,0.34614423,False
+274,5,Horse cart,7,Sleeping bag,0.21034674,False
+275,7,Sleeping bag,3,Kit fox,0.22688867,False
+276,3,Kit fox,9,Agaric mushroom,0.40138808,False
+277,9,Agaric mushroom,3,Kit fox,0.3185792,False
+278,2,Miniature schnauzer,7,Sleeping bag,0.33946252,False
+279,6,Recreational vehicle,6,Recreational vehicle,0.4036533,True
+280,7,Sleeping bag,7,Sleeping bag,0.3373952,True
+281,8,Turnstile,8,Turnstile,0.17023775,True
+282,2,Miniature schnauzer,7,Sleeping bag,0.2122059,False
+283,6,Recreational vehicle,2,Miniature schnauzer,0.38061646,False
+284,1,Boston bull,0,Garter snake,0.22257222,False
+285,8,Turnstile,9,Agaric mushroom,0.6671027,False
+286,6,Recreational vehicle,6,Recreational vehicle,0.9033096,True
+287,6,Recreational vehicle,6,Recreational vehicle,0.39957556,True
+288,5,Horse cart,6,Recreational vehicle,0.8471991,False
+289,3,Kit fox,3,Kit fox,0.30118442,True
+290,5,Horse cart,6,Recreational vehicle,0.49167046,False
+291,7,Sleeping bag,7,Sleeping bag,0.4826709,True
+292,5,Horse cart,7,Sleeping bag,0.26103595,False
+293,2,Miniature schnauzer,9,Agaric mushroom,0.26418212,False
+294,9,Agaric mushroom,9,Agaric mushroom,0.81415755,True
+295,7,Sleeping bag,7,Sleeping bag,0.2702308,True
+296,4,Snow leopard,1,Boston bull,0.23776819,False
+297,0,Garter snake,0,Garter snake,0.47162533,True
+298,8,Turnstile,8,Turnstile,0.5754287,True
+299,3,Kit fox,3,Kit fox,0.25877953,True
+300,0,Garter snake,0,Garter snake,0.18805143,True
+301,0,Garter snake,9,Agaric mushroom,0.5605073,False
+302,7,Sleeping bag,8,Turnstile,0.3742955,False
+303,9,Agaric mushroom,9,Agaric mushroom,0.80744153,True
+304,1,Boston bull,2,Miniature schnauzer,0.43642065,False
+305,2,Miniature schnauzer,1,Boston bull,0.2419284,False
+306,6,Recreational vehicle,6,Recreational vehicle,0.4029925,True
+307,3,Kit fox,4,Snow leopard,0.21998347,False
+308,6,Recreational vehicle,6,Recreational vehicle,0.6442228,True
+309,7,Sleeping bag,7,Sleeping bag,0.36629787,True
+310,9,Agaric mushroom,9,Agaric mushroom,0.7483283,True
+311,9,Agaric mushroom,4,Snow leopard,0.49262455,False
+312,5,Horse cart,5,Horse cart,0.35388356,True
+313,0,Garter snake,2,Miniature schnauzer,0.21230377,False
+314,2,Miniature schnauzer,9,Agaric mushroom,0.28541395,False
+315,4,Snow leopard,1,Boston bull,0.338798,False
+316,8,Turnstile,8,Turnstile,0.2013412,True
+317,8,Turnstile,1,Boston bull,0.40315762,False
+318,2,Miniature schnauzer,6,Recreational vehicle,0.46728668,False
+319,9,Agaric mushroom,9,Agaric mushroom,0.37493134,True
+320,3,Kit fox,0,Garter snake,0.17390557,False
+321,9,Agaric mushroom,9,Agaric mushroom,0.5508911,True
+322,4,Snow leopard,4,Snow leopard,0.22496386,True
+323,4,Snow leopard,1,Boston bull,0.22368892,False
+324,0,Garter snake,9,Agaric mushroom,0.2884818,False
+325,1,Boston bull,6,Recreational vehicle,0.19425365,False
+326,1,Boston bull,7,Sleeping bag,0.36305174,False
+327,6,Recreational vehicle,4,Snow leopard,0.48201865,False
+328,4,Snow leopard,2,Miniature schnauzer,0.1882137,False
+329,8,Turnstile,7,Sleeping bag,0.22277044,False
+330,2,Miniature schnauzer,0,Garter snake,0.22881867,False
+331,5,Horse cart,7,Sleeping bag,0.2611972,False
+332,3,Kit fox,3,Kit fox,0.27774626,True
+333,9,Agaric mushroom,9,Agaric mushroom,0.85788506,True
+334,5,Horse cart,5,Horse cart,0.25533202,True
+335,9,Agaric mushroom,9,Agaric mushroom,0.86449456,True
+336,5,Horse cart,6,Recreational vehicle,0.63391006,False
+337,3,Kit fox,4,Snow leopard,0.15853894,False
+338,4,Snow leopard,4,Snow leopard,0.2859809,True
+339,8,Turnstile,0,Garter snake,0.38097817,False
+340,0,Garter snake,0,Garter snake,0.33756676,True
+341,2,Miniature schnauzer,0,Garter snake,0.30261016,False
+342,6,Recreational vehicle,6,Recreational vehicle,0.24031246,True
+343,1,Boston bull,7,Sleeping bag,0.24369435,False
+344,0,Garter snake,2,Miniature schnauzer,0.25712866,False
+345,5,Horse cart,2,Miniature schnauzer,0.20135684,False
+346,0,Garter snake,8,Turnstile,0.25317496,False
+347,0,Garter snake,1,Boston bull,0.17952348,False
+348,6,Recreational vehicle,6,Recreational vehicle,0.666006,True
+349,1,Boston bull,2,Miniature schnauzer,0.37560022,False
+350,5,Horse cart,5,Horse cart,0.44851533,True
+351,8,Turnstile,8,Turnstile,0.2580256,True
+352,0,Garter snake,3,Kit fox,0.2767616,False
+353,5,Horse cart,4,Snow leopard,0.23389594,False
+354,2,Miniature schnauzer,1,Boston bull,0.20491557,False
+355,5,Horse cart,5,Horse cart,0.32261065,True
+356,1,Boston bull,7,Sleeping bag,0.26477048,False
+357,4,Snow leopard,2,Miniature schnauzer,0.25625873,False
+358,4,Snow leopard,7,Sleeping bag,0.3184594,False
+359,5,Horse cart,6,Recreational vehicle,0.3332979,False
+360,0,Garter snake,8,Turnstile,0.20517181,False
+361,3,Kit fox,7,Sleeping bag,0.3983619,False
+362,2,Miniature schnauzer,8,Turnstile,0.33659726,False
+363,8,Turnstile,8,Turnstile,0.20617296,True
+364,4,Snow leopard,2,Miniature schnauzer,0.1919788,False
+365,2,Miniature schnauzer,4,Snow leopard,0.26300067,False
+366,4,Snow leopard,4,Snow leopard,0.5269857,True
+367,4,Snow leopard,7,Sleeping bag,0.420538,False
+368,1,Boston bull,0,Garter snake,0.4004426,False
+369,4,Snow leopard,4,Snow leopard,0.38051212,True
+370,5,Horse cart,5,Horse cart,0.34800804,True
+371,7,Sleeping bag,4,Snow leopard,0.31902573,False
+372,8,Turnstile,0,Garter snake,0.28391007,False
+373,1,Boston bull,7,Sleeping bag,0.29000288,False
+374,2,Miniature schnauzer,4,Snow leopard,0.23511738,False
+375,6,Recreational vehicle,6,Recreational vehicle,0.8969831,True
+376,5,Horse cart,6,Recreational vehicle,0.5082581,False
+377,6,Recreational vehicle,6,Recreational vehicle,0.44375575,True
+378,0,Garter snake,2,Miniature schnauzer,0.18311162,False
+379,5,Horse cart,5,Horse cart,0.70905215,True
+380,5,Horse cart,8,Turnstile,0.46113026,False
+381,9,Agaric mushroom,9,Agaric mushroom,0.75461406,True
+382,7,Sleeping bag,9,Agaric mushroom,0.70668846,False
+383,5,Horse cart,2,Miniature schnauzer,0.27743885,False
+384,1,Boston bull,1,Boston bull,0.24571131,True
+385,2,Miniature schnauzer,1,Boston bull,0.32800928,False
+386,3,Kit fox,9,Agaric mushroom,0.41354078,False
+387,7,Sleeping bag,9,Agaric mushroom,0.33876088,False
+388,1,Boston bull,3,Kit fox,0.40974116,False
+389,1,Boston bull,6,Recreational vehicle,0.3718545,False
+390,9,Agaric mushroom,9,Agaric mushroom,0.19844678,True
+391,3,Kit fox,0,Garter snake,0.19066864,False
+392,0,Garter snake,4,Snow leopard,0.3596086,False
+393,2,Miniature schnauzer,6,Recreational vehicle,0.55083954,False
+394,5,Horse cart,6,Recreational vehicle,0.3350985,False
+395,9,Agaric mushroom,9,Agaric mushroom,0.8040809,True
+396,8,Turnstile,2,Miniature schnauzer,0.26249215,False
+397,1,Boston bull,9,Agaric mushroom,0.32619843,False
+398,8,Turnstile,8,Turnstile,0.20780581,True
+399,1,Boston bull,8,Turnstile,0.44364044,False
+400,8,Turnstile,0,Garter snake,0.22781932,False
+401,9,Agaric mushroom,9,Agaric mushroom,0.6963996,True
+402,6,Recreational vehicle,6,Recreational vehicle,0.6061843,True
+403,6,Recreational vehicle,6,Recreational vehicle,0.57206607,True
+404,7,Sleeping bag,7,Sleeping bag,0.43310392,True
+405,3,Kit fox,3,Kit fox,0.32519713,True
+406,2,Miniature schnauzer,7,Sleeping bag,0.441724,False
+407,4,Snow leopard,2,Miniature schnauzer,0.21108638,False
+408,5,Horse cart,8,Turnstile,0.21933492,False
+409,4,Snow leopard,3,Kit fox,0.531129,False
+410,0,Garter snake,2,Miniature schnauzer,0.23457064,False
+411,4,Snow leopard,1,Boston bull,0.34800002,False
+412,2,Miniature schnauzer,0,Garter snake,0.18370661,False
+413,8,Turnstile,6,Recreational vehicle,0.23344748,False
+414,0,Garter snake,3,Kit fox,0.2563305,False
+415,8,Turnstile,3,Kit fox,0.35606176,False
+416,5,Horse cart,7,Sleeping bag,0.2049731,False
+417,0,Garter snake,3,Kit fox,0.2208861,False
+418,6,Recreational vehicle,5,Horse cart,0.2739423,False
+419,9,Agaric mushroom,3,Kit fox,0.35191032,False
+420,3,Kit fox,2,Miniature schnauzer,0.2131744,False
+421,3,Kit fox,0,Garter snake,0.20617257,False
+422,9,Agaric mushroom,9,Agaric mushroom,0.3755895,True
+423,4,Snow leopard,4,Snow leopard,0.256475,True
+424,2,Miniature schnauzer,4,Snow leopard,0.3480061,False
+425,3,Kit fox,3,Kit fox,0.32478216,True
+426,3,Kit fox,9,Agaric mushroom,0.4265306,False
+427,6,Recreational vehicle,6,Recreational vehicle,0.6608505,True
+428,5,Horse cart,6,Recreational vehicle,0.24801874,False
+429,9,Agaric mushroom,9,Agaric mushroom,0.34293938,True
+430,7,Sleeping bag,5,Horse cart,0.4341025,False
+431,3,Kit fox,3,Kit fox,0.21002422,True
+432,6,Recreational vehicle,9,Agaric mushroom,0.26213792,False
+433,1,Boston bull,8,Turnstile,0.28314748,False
+434,0,Garter snake,3,Kit fox,0.2219253,False
+435,9,Agaric mushroom,9,Agaric mushroom,0.9495667,True
+436,8,Turnstile,4,Snow leopard,0.21380618,False
+437,7,Sleeping bag,5,Horse cart,0.37862402,False
+438,8,Turnstile,0,Garter snake,0.36230844,False
+439,0,Garter snake,0,Garter snake,0.18652457,True
+440,8,Turnstile,0,Garter snake,0.45518154,False
+441,5,Horse cart,2,Miniature schnauzer,0.4845632,False
+442,5,Horse cart,5,Horse cart,0.342656,True
+443,8,Turnstile,5,Horse cart,0.20980132,False
+444,9,Agaric mushroom,9,Agaric mushroom,0.88707143,True
+445,5,Horse cart,3,Kit fox,0.27967855,False
+446,1,Boston bull,3,Kit fox,0.337885,False
+447,6,Recreational vehicle,6,Recreational vehicle,0.25875878,True
+448,9,Agaric mushroom,7,Sleeping bag,0.32182723,False
+449,8,Turnstile,4,Snow leopard,0.25440967,False
+450,0,Garter snake,3,Kit fox,0.24290788,False
+451,3,Kit fox,6,Recreational vehicle,0.54583746,False
+452,1,Boston bull,0,Garter snake,0.33489412,False
+453,7,Sleeping bag,0,Garter snake,0.40738153,False
+454,9,Agaric mushroom,4,Snow leopard,0.60450387,False
+455,0,Garter snake,2,Miniature schnauzer,0.22969817,False
+456,4,Snow leopard,4,Snow leopard,0.38234568,True
+457,3,Kit fox,3,Kit fox,0.30277395,True
+458,0,Garter snake,0,Garter snake,0.3372814,True
+459,4,Snow leopard,9,Agaric mushroom,0.21378602,False
+460,2,Miniature schnauzer,2,Miniature schnauzer,0.47413307,True
+461,5,Horse cart,4,Snow leopard,0.22867264,False
+462,2,Miniature schnauzer,7,Sleeping bag,0.24942034,False
+463,2,Miniature schnauzer,6,Recreational vehicle,0.2757254,False
+464,3,Kit fox,9,Agaric mushroom,0.45856538,False
+465,0,Garter snake,0,Garter snake,0.22171195,True
+466,2,Miniature schnauzer,5,Horse cart,0.40043196,False
+467,1,Boston bull,7,Sleeping bag,0.21996845,False
+468,0,Garter snake,0,Garter snake,0.27497214,True
+469,4,Snow leopard,8,Turnstile,0.15840022,False
+470,9,Agaric mushroom,9,Agaric mushroom,0.38366038,True
+471,2,Miniature schnauzer,3,Kit fox,0.421088,False
+472,8,Turnstile,0,Garter snake,0.23393878,False
+473,2,Miniature schnauzer,1,Boston bull,0.43251243,False
+474,6,Recreational vehicle,6,Recreational vehicle,0.84028906,True
+475,9,Agaric mushroom,9,Agaric mushroom,0.20506121,True
+476,7,Sleeping bag,7,Sleeping bag,0.2152324,True
+477,3,Kit fox,2,Miniature schnauzer,0.19297469,False
+478,1,Boston bull,5,Horse cart,0.3318947,False
+479,5,Horse cart,2,Miniature schnauzer,0.268669,False
+480,1,Boston bull,6,Recreational vehicle,0.32200044,False
+481,2,Miniature schnauzer,9,Agaric mushroom,0.5914458,False
+482,4,Snow leopard,4,Snow leopard,0.2873758,True
+483,7,Sleeping bag,2,Miniature schnauzer,0.4747261,False
+484,3,Kit fox,7,Sleeping bag,0.32857156,False
+485,4,Snow leopard,5,Horse cart,0.1845567,False
+486,5,Horse cart,1,Boston bull,0.1927274,False
+487,6,Recreational vehicle,8,Turnstile,0.20880479,False
+488,9,Agaric mushroom,9,Agaric mushroom,0.7334982,True
+489,6,Recreational vehicle,6,Recreational vehicle,0.7324116,True
+490,6,Recreational vehicle,6,Recreational vehicle,0.19277576,True
+491,5,Horse cart,0,Garter snake,0.18200018,False
+492,7,Sleeping bag,2,Miniature schnauzer,0.3667544,False
+493,5,Horse cart,8,Turnstile,0.2952562,False
+494,7,Sleeping bag,2,Miniature schnauzer,0.22084709,False
+495,4,Snow leopard,6,Recreational vehicle,0.21788737,False
+496,9,Agaric mushroom,9,Agaric mushroom,0.6706843,True
+497,7,Sleeping bag,6,Recreational vehicle,0.1673124,False
+498,5,Horse cart,2,Miniature schnauzer,0.21246096,False
+499,7,Sleeping bag,6,Recreational vehicle,0.41140842,False

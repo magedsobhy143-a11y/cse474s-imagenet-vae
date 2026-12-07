@@ -1,0 +1,75 @@
+{
+    "Garter snake": {
+        "precision": 0.34,
+        "recall": 0.34,
+        "f1-score": 0.34,
+        "support": 50.0
+    },
+    "Boston bull": {
+        "precision": 0.18181818181818182,
+        "recall": 0.16,
+        "f1-score": 0.1702127659574468,
+        "support": 50.0
+    },
+    "Miniature schnauzer": {
+        "precision": 0.20689655172413793,
+        "recall": 0.12,
+        "f1-score": 0.1518987341772152,
+        "support": 50.0
+    },
+    "Kit fox": {
+        "precision": 0.45,
+        "recall": 0.36,
+        "f1-score": 0.4,
+        "support": 50.0
+    },
+    "Snow leopard": {
+        "precision": 0.27941176470588236,
+        "recall": 0.38,
+        "f1-score": 0.3220338983050847,
+        "support": 50.0
+    },
+    "Horse cart": {
+        "precision": 0.39215686274509803,
+        "recall": 0.4,
+        "f1-score": 0.39603960396039606,
+        "support": 50.0
+    },
+    "Recreational vehicle": {
+        "precision": 0.5471698113207547,
+        "recall": 0.58,
+        "f1-score": 0.5631067961165048,
+        "support": 50.0
+    },
+    "Sleeping bag": {
+        "precision": 0.28846153846153844,
+        "recall": 0.3,
+        "f1-score": 0.29411764705882354,
+        "support": 50.0
+    },
+    "Turnstile": {
+        "precision": 0.2222222222222222,
+        "recall": 0.24,
+        "f1-score": 0.23076923076923078,
+        "support": 50.0
+    },
+    "Agaric mushroom": {
+        "precision": 0.576271186440678,
+        "recall": 0.68,
+        "f1-score": 0.6238532110091743,
+        "support": 50.0
+    },
+    "accuracy": 0.356,
+    "macro avg": {
+        "precision": 0.3484408119438494,
+        "recall": 0.356,
+        "f1-score": 0.34920318873538764,
+        "support": 500.0
+    },
+    "weighted avg": {
+        "precision": 0.3484408119438494,
+        "recall": 0.356,
+        "f1-score": 0.34920318873538764,
+        "support": 500.0
+    }
+}

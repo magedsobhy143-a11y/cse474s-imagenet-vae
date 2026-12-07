@@ -1,0 +1,4 @@
+experiment,seed,best_step,steps_completed,best_val_loss,val_accuracy,val_macro_f1,training_time_s,peak_gpu_memory_mb,checkpoint
+resnet18_imagenet_100pct,42,400,800,0.07371560098746648,0.98,0.9799639361261594,170.853385763,2284.12646484375,results/classification_ae/checkpoints/resnet18_imagenet_100pct_seed42_best.pt
+resnet18_imagenet_100pct,123,400,800,0.07350526301333538,0.98,0.9798896250593205,171.40665710299982,2284.10888671875,results/classification_ae/checkpoints/resnet18_imagenet_100pct_seed123_best.pt
+resnet18_imagenet_100pct,2026,400,800,0.08466143295168876,0.9761538461538461,0.9761953499498635,171.1535275619999,2284.10888671875,results/classification_ae/checkpoints/resnet18_imagenet_100pct_seed2026_best.pt

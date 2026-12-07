@@ -1,0 +1,29 @@
+{
+    "encoder": "Deterministic Autoencoder",
+    "checkpoint": "checkpoints/autoencoder/ae_run1_latent256_best.pt",
+    "latent_dimension": 256,
+    "train_images": 11700,
+    "validation_images": 1300,
+    "train_10pct_images": 1170,
+    "train_feature_shape": [
+        11700,
+        256
+    ],
+    "validation_feature_shape": [
+        1300,
+        256
+    ],
+    "class_counts_10pct": [
+        117,
+        117,
+        117,
+        117,
+        117,
+        117,
+        117,
+        117,
+        117,
+        117
+    ],
+    "test_data_loaded": false
+}

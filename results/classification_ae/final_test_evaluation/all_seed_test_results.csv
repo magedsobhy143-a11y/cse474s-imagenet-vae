@@ -1,0 +1,21 @@
+experiment,model_type,seed,test_loss,test_accuracy,test_macro_f1,test_samples,test_data_used,checkpoint
+Frozen Linear Probe 100%,linear,42,1.8149844970703124,0.37,0.35857522544943077,500,True,results/classification_ae/checkpoints/linear_probe_100pct_best.pt
+Frozen Linear Probe 10%,linear,42,1.91094921875,0.356,0.34920318873538764,500,True,results/classification_ae/checkpoints/linear_probe_10pct_seed42.pt
+Frozen Linear Probe 10%,linear,123,1.9146941528320311,0.352,0.3441527024240624,500,True,results/classification_ae/checkpoints/linear_probe_10pct_seed123.pt
+Frozen Linear Probe 10%,linear,2026,1.9436895751953125,0.336,0.32214191729408503,500,True,results/classification_ae/checkpoints/linear_probe_10pct_seed2026.pt
+Frozen MLP Probe 100%,mlp,42,1.6164781188964843,0.438,0.4326897113735703,500,True,results/classification_ae/checkpoints/mlp_probe_100pct_best.pt
+Fine-tuned AE 100%,finetuned,42,0.957944580078125,0.688,0.686099367551346,500,True,results/classification_ae/checkpoints/finetuned_ae_100pct_seed42_best.pt
+Fine-tuned AE 100%,finetuned,123,1.0308197326660156,0.672,0.6707706826410778,500,True,results/classification_ae/checkpoints/finetuned_ae_100pct_seed123_best.pt
+Fine-tuned AE 100%,finetuned,2026,0.999963851928711,0.696,0.6933162413096248,500,True,results/classification_ae/checkpoints/finetuned_ae_100pct_seed2026_best.pt
+Fine-tuned AE 10%,finetuned,42,1.6362552795410157,0.496,0.49726197164354025,500,True,results/classification_ae/checkpoints/finetuned_ae_10pct_seed42_best.pt
+Fine-tuned AE 10%,finetuned,123,1.7548587646484375,0.456,0.4562348431158976,500,True,results/classification_ae/checkpoints/finetuned_ae_10pct_seed123_best.pt
+Fine-tuned AE 10%,finetuned,2026,1.65286279296875,0.502,0.49905891594018437,500,True,results/classification_ae/checkpoints/finetuned_ae_10pct_seed2026_best.pt
+Supervised Baseline 100%,supervised,42,0.9429754791259766,0.694,0.694792014207922,500,True,results/classification_ae/checkpoints/supervised_baseline_100pct_seed42_best.pt
+Supervised Baseline 100%,supervised,123,0.9080938873291016,0.704,0.7047127180252398,500,True,results/classification_ae/checkpoints/supervised_baseline_100pct_seed123_best.pt
+Supervised Baseline 100%,supervised,2026,0.9426238403320313,0.692,0.6923545374624382,500,True,results/classification_ae/checkpoints/supervised_baseline_100pct_seed2026_best.pt
+Supervised Baseline 10%,supervised,42,1.7945333557128906,0.412,0.412653842873532,500,True,results/classification_ae/checkpoints/supervised_baseline_10pct_seed42_best.pt
+Supervised Baseline 10%,supervised,123,2.075087646484375,0.422,0.40407651006066103,500,True,results/classification_ae/checkpoints/supervised_baseline_10pct_seed123_best.pt
+Supervised Baseline 10%,supervised,2026,1.7818231201171875,0.516,0.5080909959494437,500,True,results/classification_ae/checkpoints/supervised_baseline_10pct_seed2026_best.pt
+ImageNet ResNet18 100%,resnet,42,0.08045201206207275,0.972,0.9720081828089151,500,True,results/classification_ae/checkpoints/resnet18_imagenet_100pct_seed42_best.pt
+ImageNet ResNet18 100%,resnet,123,0.07835770654678345,0.978,0.9780121165276819,500,True,results/classification_ae/checkpoints/resnet18_imagenet_100pct_seed123_best.pt
+ImageNet ResNet18 100%,resnet,2026,0.08145363235473632,0.972,0.9721329623358494,500,True,results/classification_ae/checkpoints/resnet18_imagenet_100pct_seed2026_best.pt
