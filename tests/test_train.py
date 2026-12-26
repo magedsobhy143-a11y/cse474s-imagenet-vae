@@ -42,7 +42,7 @@ def test_short_run_writes_record(tmp_path):
                       ["model.width=4", "train.max_steps=4",
                        "train.eval_every=2", "train.batch_size=10"])
     out = train(cfg, "t", "test", tmp_path / "d.npz", tmp_path / "ck",
-                device="cpu", out_dir=tmp_path / "runs",
+                device=None, out_dir=tmp_path / "runs",
                 table=tmp_path / "c.csv")
     assert out["status"] == "done"
     assert [r["step"] for r in out["metrics"]["history"]] == [2, 4]

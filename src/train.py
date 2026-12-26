@@ -101,7 +101,7 @@ def augment(x, cfg):
         x = (mean + factor() * (x - mean)).clamp(0, 1)      # contrast
         g = gray(x)
         x = (g + factor() * (x - g)).clamp(0, 1)            # saturation
-    return x
+    return x.contiguous()
 
 
 @torch.no_grad()
