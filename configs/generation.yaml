@@ -1,0 +1,9 @@
+# Step 3: generation with the decoder
+vae_run_id: vae_lat256_b1_wu1_s0   # VAE chosen in Milestone 1
+seed: 0
+n_grid: 64                 # samples in the N(0, I) and fitted-Gaussian grids
+n_per_class_grid: 8        # samples per class in the class grid
+encode_batch_size: 500
+decode_batch_size: 500
+global_jitter: 1.0e-6      # added to the diagonal of the global covariance
+dataset_sha256: 85e38fcce6bae6968eb78dfd9e35017d059e9322c9666252cfb48db9fbb530db
