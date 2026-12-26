@@ -2,6 +2,8 @@
 
 The VAE encoder/decoder are saved under the standard "model" key.
 The discriminator and its optimizer are stored in "extra" for resuming.
+FID is evaluated after every epoch using at least 2,048 prior samples
+against the real TRAIN split.
 """
 
 import argparse
@@ -12,6 +14,7 @@ import time
 
 import torch
 import torch.nn as nn
+from torchmetrics.image.fid import FrechetInceptionDistance
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -52,8 +55,56 @@ def evaluate(vae, data, bs=256):
         total_images += len(x)
 
     mse = total_sse / (total_images * 3 * 64 * 64)
-
     return {"val_recon_mse": mse}
+
+
+@torch.no_grad()
+def prepare_real_fid_statistics(fid_metric, train_data, bs):
+    """Extract and store Inception statistics from real TRAIN images."""
+    print("\nPreparing real TRAIN features for FID...")
+
+    total = 0
+
+    for x, _ in train_data.batches(bs, shuffle=False):
+        images = (x.clamp(0, 1) * 255).round().to(torch.uint8)
+        fid_metric.update(images, real=True)
+        total += len(images)
+
+    print(f"Real TRAIN images used for FID: {total}")
+    return total
+
+
+@torch.no_grad()
+def calculate_epoch_fid(vae, fid_metric, num_samples, bs):
+    """Calculate prior-sample FID while preserving real TRAIN statistics."""
+    was_training = vae.training
+    vae.eval()
+
+    # reset() clears generated-image statistics but preserves real statistics.
+    fid_metric.reset()
+
+    remaining = num_samples
+
+    while remaining > 0:
+        current_bs = min(bs, remaining)
+
+        z = torch.randn(current_bs, vae.latent, device=next(vae.parameters()).device)
+        generated = vae.decoder(z)
+
+        generated_uint8 = (
+            generated.clamp(0, 1) * 255
+        ).round().to(torch.uint8)
+
+        fid_metric.update(generated_uint8, real=False)
+        remaining -= current_bs
+
+    value = float(fid_metric.compute().item())
+
+    # Clear generated statistics; retain real TRAIN statistics.
+    fid_metric.reset()
+    vae.train(was_training)
+
+    return value
 
 
 def main():
@@ -76,6 +127,9 @@ def main():
     parser.add_argument("--lambda_recon", type=float, default=1.0)
     parser.add_argument("--beta", type=float, default=1.0)
 
+    parser.add_argument("--fid_samples", type=int, default=2048)
+    parser.add_argument("--fid_bs", type=int, default=128)
+
     parser.add_argument(
         "--curves",
         default="results/curves/member5_vaegan_baseline.csv",
@@ -87,6 +141,9 @@ def main():
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA GPU is required for this experiment.")
+
+    if args.fid_samples < 2048:
+        raise ValueError("--fid_samples must be at least 2048.")
 
     device = "cuda"
 
@@ -113,7 +170,6 @@ def main():
     # The discriminator is initialized from scratch.
     discriminator = Discriminator().to(device)
 
-    # Generator optimizer updates both the encoder and decoder.
     opt_g = torch.optim.Adam(
         list(vae.encoder.parameters()) + list(vae.decoder.parameters()),
         lr=args.lr_g,
@@ -165,6 +221,20 @@ def main():
     final_metrics = {}
 
     try:
+        # FID uses the same Inception-2048 feature extractor throughout.
+        fid_metric = FrechetInceptionDistance(
+            feature=2048,
+            reset_real_features=False,
+            normalize=False,
+        ).to(device)
+
+        # Real statistics are extracted once from TRAIN only.
+        real_count = prepare_real_fid_statistics(
+            fid_metric,
+            data["train"],
+            args.fid_bs,
+        )
+
         for epoch in range(start_epoch, args.epochs):
             vae.train()
             discriminator.train()
@@ -181,29 +251,16 @@ def main():
             epoch_d_fake_correct = 0
             n_seen = 0
 
-            for x, _ in data["train"].batches(
-                args.bs,
-                shuffle=True,
-            ):
+            for x, _ in data["train"].batches(args.bs, shuffle=True):
                 batch_size = len(x)
 
                 real_targets = torch.full(
-                    (batch_size,),
-                    0.9,
-                    device=device,
+                    (batch_size,), 0.9, device=device
                 )
-                fake_targets = torch.zeros(
-                    batch_size,
-                    device=device,
-                )
-                generator_targets = torch.ones(
-                    batch_size,
-                    device=device,
-                )
+                fake_targets = torch.zeros(batch_size, device=device)
+                generator_targets = torch.ones(batch_size, device=device)
 
-                # -------------------------------------------------
-                # 1. Discriminator update
-                # -------------------------------------------------
+                # 1. Discriminator update.
                 opt_d.zero_grad(set_to_none=True)
 
                 with torch.no_grad():
@@ -214,13 +271,11 @@ def main():
 
                 d_real = criterion(real_logits, real_targets)
                 d_fake = criterion(fake_logits, fake_targets)
-
                 d_loss = 0.5 * (d_real + d_fake)
 
                 d_loss.backward()
                 opt_d.step()
 
-                # Track discriminator classification behavior.
                 epoch_d_real_correct += (
                     (real_logits.detach() > 0).sum().item()
                 )
@@ -228,15 +283,12 @@ def main():
                     (fake_logits.detach() < 0).sum().item()
                 )
 
-                # -------------------------------------------------
-                # 2. Generator (encoder + decoder) update
-                # -------------------------------------------------
+                # 2. Generator (encoder + decoder) update.
                 opt_g.zero_grad(set_to_none=True)
 
                 for parameter in discriminator.parameters():
                     parameter.requires_grad_(False)
 
-                # Recompute the VAE output after the D update.
                 x_fake, mu, logvar = vae(x)
 
                 fake_logits_for_g = discriminator(x_fake)
@@ -265,9 +317,7 @@ def main():
                 for parameter in discriminator.parameters():
                     parameter.requires_grad_(True)
 
-                # -------------------------------------------------
-                # 3. Accumulate metrics
-                # -------------------------------------------------
+                # 3. Accumulate metrics.
                 epoch_d += d_loss.detach().item() * batch_size
                 epoch_d_real += d_real.detach().item() * batch_size
                 epoch_d_fake += d_fake.detach().item() * batch_size
@@ -279,9 +329,7 @@ def main():
                 n_seen += batch_size
                 step += 1
 
-            # -----------------------------------------------------
-            # 4. Epoch metrics
-            # -----------------------------------------------------
+            # 4. Epoch metrics.
             metrics = {
                 "train_d_loss": epoch_d / n_seen,
                 "train_d_real_loss": epoch_d_real / n_seen,
@@ -290,19 +338,26 @@ def main():
                 "train_g_adv_loss": epoch_g_adv / n_seen,
                 "train_recon_loss": epoch_recon / n_seen,
                 "train_kl_loss": epoch_kl / n_seen,
-                "train_d_real_accuracy": (
-                    epoch_d_real_correct / n_seen
-                ),
-                "train_d_fake_accuracy": (
-                    epoch_d_fake_correct / n_seen
-                ),
+                "train_d_real_accuracy": epoch_d_real_correct / n_seen,
+                "train_d_fake_accuracy": epoch_d_fake_correct / n_seen,
             }
 
-            # Validation reconstruction uses the encoder mean (mu).
-            val_metrics = evaluate(vae, data["val"])
-            metrics.update(val_metrics)
+            # Validation reconstruction uses encoder mean (mu).
+            metrics.update(evaluate(vae, data["val"]))
 
-            # This is a warning heuristic, not proof of mode collapse.
+            # 5. FID against real TRAIN using at least 2,048 prior samples.
+            fid_value = calculate_epoch_fid(
+                vae,
+                fid_metric,
+                args.fid_samples,
+                args.fid_bs,
+            )
+
+            metrics["train_fid_prior"] = fid_value
+            metrics["fid_generated_samples"] = args.fid_samples
+            metrics["fid_real_train_samples"] = real_count
+
+            # Warning heuristic only; it is not proof of mode collapse.
             possible_dominance = (
                 metrics["train_d_loss"] < 0.1
                 and metrics["train_g_adv_loss"] > 2.0
@@ -317,8 +372,8 @@ def main():
             history.append(row)
             write_history(args.curves, history)
 
-            # The "model" key contains only VAE encoder/decoder weights.
-            # Discriminator state is kept separately in "extra".
+            # "model" contains only VAE encoder/decoder weights.
+            # Discriminator state remains in "extra".
             save_ckpt(
                 args.ckpt,
                 vae,
@@ -336,7 +391,6 @@ def main():
             )
 
             final_metrics = metrics
-
             elapsed = time.time() - start_time
 
             print(
@@ -346,6 +400,7 @@ def main():
                 f"G_adv: {metrics['train_g_adv_loss']:.4f} | "
                 f"Recon: {metrics['train_recon_loss']:.4f} | "
                 f"Val MSE: {metrics['val_recon_mse']:.6f} | "
+                f"FID (n={args.fid_samples}): {fid_value:.4f} | "
                 f"Possible D dominance: {possible_dominance} | "
                 f"Time: {elapsed:.1f}s"
             )
@@ -363,7 +418,7 @@ def main():
 
         print("\nTraining completed successfully.")
         print(f"Checkpoint: {args.ckpt}")
-        print(f"Loss history: {args.curves}")
+        print(f"Loss and FID history: {args.curves}")
         print(f"Peak GPU memory: {peak_mem_mb:.1f} MB")
 
     except Exception as error:
