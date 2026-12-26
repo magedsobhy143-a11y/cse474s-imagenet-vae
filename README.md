@@ -51,3 +51,94 @@ The output file contains X_train, y_train, X_val, y_val, X_test, y_test, train_i
 
 ## Reproduce Table 1.1
     python src/make_table_1_1.py --root
+
+## Member 5 – VAE-GAN Training & Evaluation Handoff
+
+### 1. Objective
+
+Member 5 was responsible for implementing and training a VAE-GAN model initialized from the selected pretrained VAE checkpoint.
+
+The objective was to combine VAE reconstruction and latent regularization with adversarial training, producing a trained VAE-GAN checkpoint for downstream evaluation and comparison.
+
+### 2. Model and Training Setup
+
+- **Initialization:** Selected pretrained VAE checkpoint.
+- **Encoder and Decoder:** Initialized from the pretrained VAE and fine-tuned during adversarial training.
+- **Discriminator:** Initialized and trained from scratch.
+- **Training epochs:** 10
+- **Batch size:** 64
+- **Random seed:** 42
+- **Generator learning rate:** 0.0001
+- **Discriminator learning rate:** 0.00002
+- **Adversarial loss weight:** 10.0
+- **Reconstruction loss weight:** 1.0
+- **KL divergence weight:** 1.0
+- **Hardware:** NVIDIA Tesla T4 GPU
+
+### 3. Training and Monitoring
+
+The training pipeline records:
+
+- Generator and Discriminator losses.
+- Real and fake Discriminator losses.
+- Generator adversarial loss.
+- Reconstruction loss.
+- KL divergence.
+- Real and fake Discriminator accuracy.
+- Validation reconstruction MSE.
+- Per-epoch FID.
+
+FID monitoring uses:
+- 11,700 real images from the training split.
+- 2,048 generated prior samples per epoch.
+
+The pipeline also monitors possible Discriminator dominance to help identify training instability.
+
+### 4. Final Training Results
+
+| Metric | Result |
+|---|---:|
+| Completed epochs | 10 |
+| Final FID | 267.3720 |
+| Best FID | 260.9376 |
+| Best FID epoch | 2 |
+| Final validation reconstruction MSE | 0.012829 |
+| Peak GPU memory | 3,871.7 MB |
+| Training time | 257.7 seconds |
+| Possible Discriminator dominance | Not detected |
+
+**Observation:** FID improved during the early epochs, reached its best value at Epoch 2, increased during the middle epochs, and decreased again toward the final epoch. Best and final FID values are therefore reported separately.
+
+### 5. Final Artifacts
+
+| Artifact | Repository path | Purpose |
+|---|---|---|
+| Trained checkpoint | `checkpoints/member5_vaegan_final_c5d8b2b.pt` | Model weights for downstream evaluation |
+| Training curves | `results/curves/member5_vaegan_final_c5d8b2b.csv` | Per-epoch training losses, validation metrics, and FID |
+| Run metadata | `results/runs/member5_vaegan_final.json` | Configuration, execution metadata, metrics, and checkpoint SHA-256 |
+
+### 6. Previous Diagnostic Experiments
+
+Additional diagnostic and experimental outputs from earlier VAE-GAN runs are preserved under the `results/` directory.
+
+These include pilot runs, stability experiments, and FID smoke-test results. They are retained separately from the final training run for traceability.
+
+### 7. Handoff to Member 4
+
+The trained checkpoint is provided to Member 4 for downstream evaluation.
+
+The remaining evaluation tasks include:
+
+- Final FID and KID evaluation.
+- Classifier agreement evaluation.
+- Comparison against the VAE baseline.
+- Reporting the corresponding results in Table 2.3.
+
+**Important:** The per-epoch FID values reported above are training-monitoring results using 2,048 generated samples. They should not be confused with the final evaluation results produced by Member 4.
+
+### 8. Completion Status
+
+Member 5's VAE-GAN implementation, training run, checkpoint generation, training curves, and run metadata have been completed and pushed to the `m2-member5-vaegan-nadam` branch.
+
+Latest output commit: `4fdd0a8`
+
