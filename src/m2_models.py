@@ -106,3 +106,109 @@ def build_model(cfg):
 
 def count_params(model):
     return sum(p.numel() for p in model.parameters())
+
+
+# Small MobileNetV2 for 64x64 image classification
+class ConvBNReLU(nn.Sequential):
+    def __init__(self, in_channels, out_channels, kernel_size=3,
+                 stride=1, groups=1):
+        padding = (kernel_size - 1) // 2
+        super().__init__(
+            nn.Conv2d(
+                in_channels, out_channels, kernel_size,
+                stride, padding, groups=groups, bias=False
+            ),
+            nn.BatchNorm2d(out_channels),
+            nn.ReLU6(inplace=True),
+        )
+
+
+class InvertedResidual(nn.Module):
+    def __init__(self, in_channels, out_channels, stride, expand_ratio):
+        super().__init__()
+
+        hidden_channels = int(in_channels * expand_ratio)
+        layers = []
+
+        if expand_ratio != 1:
+            layers.append(
+                ConvBNReLU(in_channels, hidden_channels, kernel_size=1)
+            )
+
+        layers.extend([
+            ConvBNReLU(
+                hidden_channels,
+                hidden_channels,
+                stride=stride,
+                groups=hidden_channels,
+            ),
+            nn.Conv2d(hidden_channels, out_channels, 1, bias=False),
+            nn.BatchNorm2d(out_channels),
+        ])
+
+        self.block = nn.Sequential(*layers)
+        self.use_residual = stride == 1 and in_channels == out_channels
+
+    def forward(self, x):
+        if self.use_residual:
+            return x + self.block(x)
+        return self.block(x)
+
+
+class SmallMobileNetV2(nn.Module):
+    def __init__(self, num_classes=10, width_mult=0.5, dropout=0.2):
+        super().__init__()
+
+        def channels(c):
+            return max(8, int(c * width_mult))
+
+        self.stem = ConvBNReLU(3, channels(32), stride=1)
+
+        settings = [
+            # expand_ratio, output_channels, repeats, first_stride
+            (1, 16, 1, 1),
+            (6, 24, 2, 2),
+            (6, 32, 2, 2),
+            (6, 64, 2, 2),
+            (6, 96, 1, 1),
+        ]
+
+        layers = []
+        in_channels = channels(32)
+
+        for expand_ratio, c, repeats, first_stride in settings:
+            out_channels = channels(c)
+
+            for i in range(repeats):
+                stride = first_stride if i == 0 else 1
+                layers.append(
+                    InvertedResidual(
+                        in_channels,
+                        out_channels,
+                        stride,
+                        expand_ratio,
+                    )
+                )
+                in_channels = out_channels
+
+        self.features = nn.Sequential(*layers)
+        self.head = ConvBNReLU(in_channels, channels(1280), kernel_size=1)
+        self.dropout = nn.Dropout(dropout)
+        self.classifier = nn.Linear(channels(1280), num_classes)
+
+    def forward(self, x):
+        x = self.stem(x)
+        x = self.features(x)
+        x = self.head(x)
+        x = x.mean(dim=(2, 3))
+        x = self.dropout(x)
+        return self.classifier(x)
+
+
+@register("mobilenet_v2_small")
+def _mobilenet_v2_small(cfg):
+    return SmallMobileNetV2(
+        num_classes=cfg.get("num_classes", 10),
+        width_mult=cfg.get("width_mult", 0.5),
+        dropout=cfg.get("dropout", 0.2),
+    )
