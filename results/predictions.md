@@ -107,3 +107,18 @@ Author: Maged Sobhy (member 4). Written on 2026-12-26, before running any genera
    an AI tool and accepted by me.)
 4. VAE vs. VAE-GAN: I expect the VAE-GAN to have a lower FID and a higher reconstruction MSE.
    Why: the adversarial loss favours sharper, more realistic images over pixel-wise accuracy.
+
+---
+
+# Milestone 2 - Step 2: Optimiser study, RMSprop (predictions)
+
+Author: Maged Sobhy (member 4). Written on 2026-12-26, before running any RMSprop run.
+
+Setup: Milestone 1 supervised baseline with the shared config configs/supervised_baseline.yaml
+(batch 64, at most 5000 steps, random crop, flip and colour jitter). Only the optimiser changes.
+Learning rates 1e-4, 3e-4 and 1e-3; other RMSprop settings are the PyTorch defaults.
+
+1. I expect 3e-4 to give the highest VAL macro-F1.
+   Why: it is a middle ground: 1e-4 is stable but slow, 1e-3 is faster but may oscillate.
+2. I expect the best RMSprop VAL macro-F1 to be 75-80%.
+   Why: more training steps and stronger augmentation than in Milestone 1 (72.5%).
