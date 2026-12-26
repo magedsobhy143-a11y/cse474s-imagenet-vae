@@ -1,0 +1,11 @@
+{
+    "model": "vae_baseline",
+    "checkpoint": "/kaggle/input/datasets/nourannshahin/cse474s-classifier-assets/vae_lat256_b1_wu1_s0.pt",
+    "real_images": 10000,
+    "generated_images": 10000,
+    "generation": "unconditional_standard_normal_prior",
+    "seed": 42,
+    "fid": 212.64122009277344,
+    "kid_mean": 0.18062591552734375,
+    "kid_std": 0.0019404790364205837
+}

@@ -1,0 +1,11 @@
+{
+    "model": "vaegan_stability3",
+    "checkpoint": "/kaggle/working/member5_stability3.pt",
+    "real_images": 10000,
+    "generated_images": 10000,
+    "generation": "unconditional_standard_normal_prior",
+    "seed": 42,
+    "fid": 258.6568298339844,
+    "kid_mean": 0.24684590101242065,
+    "kid_std": 0.002254897728562355
+}

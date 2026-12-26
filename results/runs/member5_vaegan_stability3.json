@@ -1,0 +1,42 @@
+{
+  "run_id": "member5_vaegan_stability3",
+  "member": "Member 5",
+  "config": {
+    "npz": "/kaggle/input/datasets/nourannshahin/dataset-t13/t13_subset.npz",
+    "init_ckpt": "/kaggle/input/datasets/nourannshahin/cse474s-classifier-assets/vae_lat256_b1_wu1_s0.pt",
+    "ckpt": "/kaggle/working/member5_stability3.pt",
+    "epochs": 3,
+    "bs": 64,
+    "seed": 42,
+    "lr_g": 0.0001,
+    "lr_d": 2e-05,
+    "lambda_adv": 10.0,
+    "lambda_recon": 1.0,
+    "beta": 1.0,
+    "curves": "/kaggle/working/member5_stability3.csv",
+    "member": "Member 5",
+    "run_id": "member5_vaegan_stability3"
+  },
+  "seed": 42,
+  "train_time_s": 24.849560976028442,
+  "peak_mem_mb": 1720.330078125,
+  "metrics": {
+    "train_d_loss": 0.4273905407669198,
+    "train_d_real_loss": 0.563080826518882,
+    "train_d_fake_loss": 0.29170025452589377,
+    "train_g_loss": 263.83725216596554,
+    "train_g_adv_loss": 1.6684885831164498,
+    "train_recon_loss": 174.42023214747763,
+    "train_kl_loss": 72.7321337499374,
+    "train_d_real_accuracy": 0.7703418803418803,
+    "train_d_fake_accuracy": 0.9257264957264957,
+    "val_recon_mse": 0.012767525605666331,
+    "possible_dominance": false,
+    "epochs_completed": 3,
+    "peak_gpu_memory_mb": 1720.330078125
+  },
+  "status": "done",
+  "sessions": 1,
+  "commit": "ba5a774da9be860e541cfe112f7f2474e849661e",
+  "gpu": "Tesla T4"
+}
