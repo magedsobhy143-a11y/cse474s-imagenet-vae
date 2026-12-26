@@ -90,3 +90,24 @@ Prediction:
 - A learning rate of 1e-3 will do better than 1e-4.
 
 Why: depthwise separable convolutions need far fewer weights, and skip connections help training. However, 2000 steps is only about 11 epochs, and flipping is weak augmentation, so I do not expect a large gain in accuracy.
+
+# Milestone 2: VAE-GAN and NAdam Study
+Author: Nouran Abdelmonem Shahin. Written on 2026-12-26, before any Member 5 training runs.
+
+## Predictions
+
+### VAE-GAN
+1. The discriminator may learn faster than the generator during early training, potentially causing unstable adversarial updates.
+2. Adversarial training is expected to improve visual realism and image details compared with the original VAE.
+3. The VAE-GAN is not necessarily expected to achieve lower pixel-wise reconstruction error than the original VAE, because adversarial and reconstruction objectives optimize different properties.
+4. Training stability is expected to depend strongly on balancing the generator and discriminator updates and their loss contributions.
+
+### NAdam learning-rate study
+The three learning rates will be tested on a logarithmic scale: 1e-4, 1e-3, and 1e-2.
+
+1. The intermediate learning rate (1e-3) is expected to provide the best balance between convergence speed and stability.
+2. The smallest learning rate (1e-4) is expected to converge more slowly.
+3. The largest learning rate (1e-2) is expected to be more prone to unstable updates or failure to converge.
+
+These are hypotheses and will be evaluated using validation results and recorded training behavior. Failed and unstable runs will also be documented.
+
