@@ -8,6 +8,7 @@ against the real TRAIN split.
 
 import argparse
 import csv
+import json
 import os
 import sys
 import time
@@ -22,6 +23,67 @@ from common import RunRecord, save_ckpt, load_ckpt, seed_everything
 from data import load_t13
 from vae import VAE, vae_loss
 from discriminator import Discriminator
+
+
+def parse_args():
+    """Load JSON defaults; explicit CLI arguments take precedence."""
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--config", default=None)
+    known, _ = pre.parse_known_args()
+
+    config = {}
+    if known.config:
+        with open(known.config, encoding="utf-8") as f:
+            config = json.load(f)
+        if not isinstance(config, dict):
+            raise ValueError("The config JSON root must be an object.")
+
+    parser = argparse.ArgumentParser(
+        description="Train a VAE-GAN initialized from the selected VAE checkpoint."
+    )
+    parser.add_argument("--config", default=known.config)
+    parser.add_argument("--npz", default=None)
+    parser.add_argument("--init_ckpt", default=None)
+    parser.add_argument("--ckpt", default=None)
+    parser.add_argument("--epochs", type=int, default=10)
+    parser.add_argument("--bs", type=int, default=64)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--lr_g", type=float, default=1e-4)
+    parser.add_argument("--lr_d", type=float, default=2e-5)
+    parser.add_argument("--lambda_adv", type=float, default=10.0)
+    parser.add_argument("--lambda_recon", type=float, default=1.0)
+    parser.add_argument("--beta", type=float, default=1.0)
+    parser.add_argument("--fid_samples", type=int, default=2048)
+    parser.add_argument("--fid_bs", type=int, default=128)
+    parser.add_argument("--curves", default="results/curves/member5_vaegan_final.csv")
+    parser.add_argument("--member", default="Member 5")
+    parser.add_argument("--run_id", default="member5_vaegan_final")
+
+    valid_keys = {a.dest for a in parser._actions}
+    unknown = sorted(set(config) - valid_keys)
+    if unknown:
+        raise ValueError(f"Unknown config keys: {unknown}")
+
+    parser.set_defaults(**config)
+    args = parser.parse_args()
+
+    missing = [
+        name for name in ("npz", "init_ckpt", "ckpt")
+        if not getattr(args, name)
+    ]
+    if missing:
+        parser.error(
+            "Missing required settings (provide in JSON or CLI): "
+            + ", ".join(missing)
+        )
+    if args.epochs < 1 or args.bs < 1 or args.fid_bs < 1:
+        parser.error("epochs, bs, and fid_bs must be positive.")
+    if args.fid_samples < 2048:
+        parser.error("fid_samples must be at least 2048.")
+    if min(args.lr_g, args.lr_d) <= 0:
+        parser.error("Learning rates must be positive.")
+
+    return args
 
 
 def write_history(path, history):
@@ -108,36 +170,7 @@ def calculate_epoch_fid(vae, fid_metric, num_samples, bs):
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Train a VAE-GAN from the selected VAE checkpoint."
-    )
-
-    parser.add_argument("--npz", required=True)
-    parser.add_argument("--init_ckpt", required=True)
-    parser.add_argument("--ckpt", required=True)
-
-    parser.add_argument("--epochs", type=int, default=30)
-    parser.add_argument("--bs", type=int, default=64)
-    parser.add_argument("--seed", type=int, default=42)
-
-    parser.add_argument("--lr_g", type=float, default=1e-4)
-    parser.add_argument("--lr_d", type=float, default=5e-5)
-
-    parser.add_argument("--lambda_adv", type=float, default=0.01)
-    parser.add_argument("--lambda_recon", type=float, default=1.0)
-    parser.add_argument("--beta", type=float, default=1.0)
-
-    parser.add_argument("--fid_samples", type=int, default=2048)
-    parser.add_argument("--fid_bs", type=int, default=128)
-
-    parser.add_argument(
-        "--curves",
-        default="results/curves/member5_vaegan_baseline.csv",
-    )
-    parser.add_argument("--member", default="Member 5")
-    parser.add_argument("--run_id", default="member5_vaegan_baseline")
-
-    args = parser.parse_args()
+    args = parse_args()
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA GPU is required for this experiment.")

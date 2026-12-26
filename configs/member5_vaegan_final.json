@@ -1,0 +1,18 @@
+{
+  "run_id": "member5_vaegan_final",
+  "member": "Member 5",
+  "npz": "/kaggle/input/datasets/nourannshahin/dataset-t13/t13_subset.npz",
+  "init_ckpt": "/kaggle/input/datasets/nourannshahin/cse474s-classifier-assets/vae_lat256_b1_wu1_s0.pt",
+  "ckpt": "/kaggle/working/member5_vaegan_final.pt",
+  "epochs": 10,
+  "bs": 64,
+  "seed": 42,
+  "lr_g": 0.0001,
+  "lr_d": 0.00002,
+  "lambda_adv": 10.0,
+  "lambda_recon": 1.0,
+  "beta": 1.0,
+  "fid_samples": 2048,
+  "fid_bs": 128,
+  "curves": "results/curves/member5_vaegan_final.csv"
+}
