@@ -79,6 +79,18 @@ All experiments used random seed 42 and the same training configuration except f
 
 The test dataset was not used to select or tune the Autoencoder configurations.
 
+# Milestone 2: Efficient classifier (small MobileNetV2)
+Author: Nouran Abdelmonem Shahin. Written on 2026-12-26, before any training run.
+
+Rules: batch size 64, at most 2000 steps, early stopping on VAL loss, horizontal flip only, at most 4 trials.
+
+Prediction:
+- The best trial will reach a VAL macro-F1 between 68% and 75%, close to the Milestone 1 supervised baseline (72.50%).
+- It will use fewer than half the parameters of that baseline (2,791,338).
+- A learning rate of 1e-3 will do better than 1e-4.
+
+Why: depthwise separable convolutions need far fewer weights, and skip connections help training. However, 2000 steps is only about 11 epochs, and flipping is weak augmentation, so I do not expect a large gain in accuracy.
+
 ---
 
 # Milestone 2 - Step 3: Image generation (predictions)
