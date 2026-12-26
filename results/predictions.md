@@ -4,15 +4,15 @@
 
 All four experiments used the same dataset and training configuration:
 
-- Training images: 11,700
-- Validation images: 1,300
-- Epochs: 60
-- Batch size: 128
-- Learning rate: 0.0001
-- Optimizer: Adam
-- Reconstruction loss: Mean Squared Error (MSE)
-- Random seed: 42
-- Device: NVIDIA Tesla T4 GPU
+* Training images: 11,700
+* Validation images: 1,300
+* Epochs: 60
+* Batch size: 128
+* Learning rate: 0.0001
+* Optimizer: Adam
+* Reconstruction loss: Mean Squared Error (MSE)
+* Random seed: 42
+* Device: NVIDIA Tesla T4 GPU
 
 The experiments changed one main factor at a time.
 
@@ -25,26 +25,26 @@ The experiments changed one main factor at a time.
 
 ## Actual results
 
-| Run | Latent dimension | Denoising | Best validation MSE | Training time |
-|---|---:|---|---:|---:|
-| Run 1 | 256 | No | 0.007286 | 173.60 s |
-| Run 2 | 64 | No | 0.013785 | 170.60 s |
-| Run 3 | 16 | No | 0.023603 | 169.61 s |
-| Run 4 | 256 | Yes | 0.007568 | 179.56 s |
+|Run|Latent dimension|Denoising|Best validation MSE|Training time|
+|-|-:|-|-:|-:|
+|Run 1|256|No|0.007286|173.60 s|
+|Run 2|64|No|0.013785|170.60 s|
+|Run 3|16|No|0.023603|169.61 s|
+|Run 4|256|Yes|0.007568|179.56 s|
 
 ## Predictions vs. observations
 
-### 1. Effect of latent dimension
+### 1\. Effect of latent dimension
 
 The prediction was confirmed.
 
-- Latent dimension 256 achieved the lowest validation MSE.
-- Latent dimension 64 produced a higher reconstruction error.
-- Latent dimension 16 produced the highest reconstruction error.
+* Latent dimension 256 achieved the lowest validation MSE.
+* Latent dimension 64 produced a higher reconstruction error.
+* Latent dimension 16 produced the highest reconstruction error.
 
 This shows that, for this model and dataset, a larger latent representation preserved more information and improved reconstruction quality.
 
-### 2. Effect of denoising
+### 2\. Effect of denoising
 
 The denoising model successfully trained using noisy input images and clean reconstruction targets.
 
@@ -52,16 +52,16 @@ Its best validation MSE was 0.007568.
 
 The denoising validation procedure used noisy validation inputs and clean targets. The standard experiments used clean validation inputs and clean targets. Therefore, the validation MSE values are not a direct like-for-like comparison.
 
-### 3. Computational cost
+### 3\. Computational cost
 
 All experiments completed in approximately 170–180 seconds.
 
 Peak GPU memory usage:
 
-- Run 1: 385.47 MB
-- Run 2: 367.87 MB
-- Run 3: 363.35 MB
-- Run 4: 391.47 MB
+* Run 1: 385.47 MB
+* Run 2: 367.87 MB
+* Run 3: 363.35 MB
+* Run 4: 391.47 MB
 
 The denoising experiment used the most GPU memory and had the longest training time.
 
@@ -78,3 +78,34 @@ All four experiments completed 60 epochs successfully. Their metrics, training c
 All experiments used random seed 42 and the same training configuration except for the intended experimental variable.
 
 The test dataset was not used to select or tune the Autoencoder configurations.
+
+
+
+# **Milestone 2 - Step 3: Image generation (predictions)**
+
+
+
+Author: Maged Sobhy (member 4). Written on 2026-12-26, before running any generation.
+
+
+
+1\. N(0, I) vs. a Gaussian fitted to the TRAIN latent means: I expect about the same FID.
+
+&#x20;  Why: the VAE was trained with a KL term (beta = 1) that pulls the latent codes towards N(0, I).
+
+2\. Classifier agreement of class-conditional samples: I expect 30-50%.
+
+&#x20;  Why: VAE samples are blurry and the classes overlap in latent space, but colour and
+
+&#x20;  background should still identify some classes (chance is 10%).
+
+3\. Per class: highest agreement for agaric and snow leopard, lowest for garter snake and kit fox.
+
+&#x20;  Why: the latent space mainly encodes colour and background. (Class ranking suggested by
+
+&#x20;  an AI tool and accepted by me.)
+
+4\. VAE vs. VAE-GAN: I expect the VAE-GAN to have a lower FID and a higher reconstruction MSE.
+
+&#x20;  Why: the adversarial loss favours sharper, more realistic images over pixel-wise accuracy.
+
