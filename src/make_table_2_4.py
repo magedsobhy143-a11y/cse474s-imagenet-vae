@@ -12,7 +12,7 @@ METRICS = ["val_acc", "val_macro_f1", "test_acc", "test_macro_f1"]
 rows, stats = [], {}
 for ratio in (0, 1):
     runs = [json.loads(Path(f"results/runs/step5_r{ratio}_s{s}.json")
-                       .read_text()) for s in (42, 43, 44)]
+                       .read_text()) for s in (42, 123, 2026)]
     assert all(r["status"] == "done" for r in runs), "unfinished run"
     row = {"ratio": ratio}
     for m in METRICS:
