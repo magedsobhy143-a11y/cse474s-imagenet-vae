@@ -1,0 +1,6 @@
+Run ID,Learning Rate,Seed,Best Validation Accuracy (%),Best Step,Steps to First Reach 90%,Training Time (s)
+sgd_resnet_lr0.01_s42,0.01,42,89.92,3900,Not reached,468.04
+sgd_resnet_lr0.03_s123,0.03,123,91.15,3700,3700,448.33
+sgd_resnet_lr0.03_s2026,0.03,2026,91.08,3500,3500,428.91
+sgd_resnet_lr0.03_s42,0.03,42,91.23,4700,3700,481.73
+sgd_resnet_lr0.1_s42,0.1,42,86.0,2600,Not reached,346.66

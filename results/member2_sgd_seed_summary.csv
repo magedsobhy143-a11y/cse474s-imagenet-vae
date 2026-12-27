@@ -1,0 +1,2 @@
+optimizer,model,learning_rate,momentum,weight_decay,seeds,num_seeds,parameters,val_accuracy_mean,val_accuracy_std,val_macro_f1_mean,val_macro_f1_std,training_time_mean_s,training_time_std_s,peak_gpu_memory_mean_mb,peak_gpu_memory_std_mb
+SGD Nesterov,resnet_small,0.03,0.9,1e-05,"42,123,2026",3,2797610,0.9115384615384615,0.0007692307692307443,0.9115447957701129,0.0006638545802502015,452.989164908727,26.71873312894841,948.01904296875,0.0
