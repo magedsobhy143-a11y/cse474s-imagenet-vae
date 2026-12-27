@@ -372,7 +372,10 @@
     "val_acc": 0.9115384615384615,
     "val_macro_f1": 0.911549898058464,
     "checkpoint": "/content/drive/MyDrive/CSE474s_member1/resnet_t1_s42_best.pt",
-    "checkpoint_sha256": "da9a7f72ea65bce76571cacdb71986222dc37db3dd414878b9c8a44643583d61"
+    "checkpoint_sha256": "da9a7f72ea65bce76571cacdb71986222dc37db3dd414878b9c8a44643583d61",
+    "test_acc": 0.92,
+    "test_macro_f1": 0.9201058101768786,
+    "inference_ms_per_image": 0.2906
   },
   "status": "done",
   "sessions": 1,

@@ -392,7 +392,10 @@
     "val_acc": 0.8076923076923077,
     "val_macro_f1": 0.8059138282193009,
     "checkpoint": "/content/drive/MyDrive/CSE474s_member1/finetuned_adamw_s42_best.pt",
-    "checkpoint_sha256": "ddcbf6c2fc0ce0cfe7ff32a818f9d5df9c0cf905500f84dd979dd13347705167"
+    "checkpoint_sha256": "ddcbf6c2fc0ce0cfe7ff32a818f9d5df9c0cf905500f84dd979dd13347705167",
+    "test_acc": 0.78,
+    "test_macro_f1": 0.7812858898646253,
+    "inference_ms_per_image": 0.0232
   },
   "status": "done",
   "sessions": 1,
