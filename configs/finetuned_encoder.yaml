@@ -3,7 +3,7 @@ model:
   name: finetuned_encoder
   latent: 256
   num_classes: 10
-  vae_ckpt: /content/drive/MyDrive/CSE474s/vae_lat256_b1_wu1_s0.pt
+  vae_ckpt: /content/drive/MyDrive/CSE474s - ImageNet VAE/checkpoints/vae_lat256_b1_wu1_s0.pt
 optimizer:
   name: adamw
   lr: 0.001
