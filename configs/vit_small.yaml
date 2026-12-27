@@ -1,0 +1,25 @@
+seed: 42
+model:
+  name: vit_small
+  patch: 8
+  dim: 192
+  depth: 6
+  heads: 3
+  mlp_ratio: 4
+  dropout: 0.1
+  num_classes: 10
+optimizer:
+  name: adamw
+  lr: 0.0003
+  weight_decay: 0.00001
+train:
+  batch_size: 64
+  max_steps: 5000
+  eval_every: 100
+  patience: 10
+  min_delta: 0.0001
+  schedule: constant
+augment:
+  crop_pad: 4
+  hflip: true
+  jitter: 0.1
