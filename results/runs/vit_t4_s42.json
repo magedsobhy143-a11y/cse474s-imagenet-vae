@@ -396,7 +396,9 @@
     "val_acc": 0.7915384615384615,
     "val_macro_f1": 0.7907973284301248,
     "checkpoint": "/content/drive/MyDrive/T13_member3_ckpt/vit_t4_s42_best.pt",
-    "checkpoint_sha256": "65609f9ca270850cbb1583491e36a884364f09ac813f52fe6c88aa2345c60fa6"
+    "checkpoint_sha256": "65609f9ca270850cbb1583491e36a884364f09ac813f52fe6c88aa2345c60fa6",
+    "test_acc": 0.772,
+    "test_macro_f1": 0.7687963814032431
   },
   "status": "done",
   "sessions": 1,

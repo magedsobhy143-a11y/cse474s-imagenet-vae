@@ -399,7 +399,9 @@
     "val_acc": 0.7092307692307692,
     "val_macro_f1": 0.7047838682489778,
     "checkpoint": "/content/drive/MyDrive/T13_member3_ckpt/step5_r1_s123_best.pt",
-    "checkpoint_sha256": "8e45268af208106863cc1f01f423dc3b19310b8f3c72619ef6b69ccc52148a2e"
+    "checkpoint_sha256": "8e45268af208106863cc1f01f423dc3b19310b8f3c72619ef6b69ccc52148a2e",
+    "test_acc": 0.69,
+    "test_macro_f1": 0.6870173198654578
   },
   "status": "done",
   "sessions": 1,
