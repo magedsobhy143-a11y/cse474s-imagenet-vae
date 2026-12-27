@@ -1,6 +1,6 @@
 # Member 4 notes (Maged Sobhy), Milestone 2
 
-Branch: m2-member4-generation. Last update: 2026-12-27 00:15.
+Branch: m2-member4-generation. Last update: 2026-12-27 02:20.
 
 ## Done
 - Setup: GitHub Desktop, branch, merge of main, Colab secret GH_TOKEN, notebooks/member4_colab.ipynb.
@@ -19,14 +19,17 @@ Branch: m2-member4-generation. Last update: 2026-12-27 00:15.
   1e-4 and 3e-4 are practically tied (one seed). Prediction: best lr 3e-4 (not confirmed, 1e-4 is
   0.06 points higher), macro-F1 75-80% (confirmed).
 
+- FID, KID, agreement and copy check for VAE and VAE-GAN (src/evaluate_generation.py).
+- Table 2.3 (src/make_table_2_3.py, results/table_2_3.csv). VAE FID is lower, so Step 5 should use the VAE.
+- Report section draft: report/member4_section.md.
+
 ## Remaining
-- FID (5,000 images; also 10,000 + KID as in the project description), classifier agreement,
-  copy check.
-- Table 2.3 for VAE and VAE-GAN.
-- Report section and AI-tool disclosure.
+- Pull Request and merge (Create a merge commit).
+- Rerun agreement if the team's best classifier differs.
+- Read the report section and prepare for the oral.
 
 ## Waiting for
-- Member 5: VAE-GAN checkpoint.
-- Member 2 / team: best classifier of the optimiser study (for the final agreement).
+- Member 2 / team: best optimiser setting (seeds 43 and 44 are needed if it is RMSprop lr 1e-4).
+- Member 5: remove the .pt file from their branch before merging; fix the src/generate.py name clash.
 - Team decision: MobileNet trials used 2000 steps and flip only; shared configs use 5000 steps
   and crop, flip, jitter.
