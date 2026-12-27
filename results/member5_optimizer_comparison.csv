@@ -1,0 +1,7 @@
+optimizer,learning_rate,validation_macro_f1_percent
+Adam,0.0003,89.64
+Adam,0.001,90.4
+Adam,0.003,88.39
+NAdam,0.0003,90.905
+NAdam,0.001,88.338
+NAdam,0.003,88.239
