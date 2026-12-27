@@ -155,7 +155,20 @@ The range is log-spaced (about a factor of 3 between values).
 
 Written on Sun 27/12/2026, before any ViT run. Teammates' ResNet and MobileNetV2 results were already in the repository.
 
-Setup: ViT from scratch (8x8 patches, width 192, depth 6, 3 heads, about 2.7 M parameters), configs/vit_small.yaml. At most 4 trials. Trial 1: lr 3e-4. Trial 2: lr 1e-3. Trial 3: lr 1e-4. Trial 4: patch size 4 with the best of these learning rates.
+Setup: ViT from scratch (8x8 patches, width 192, depth 6, 3 heads, about 2.7 M parameters), configs/vit_small.yaml. At most 4 trials. Trial 1: lr 3e-4. Trial 2: lr 1e-3. Trial 3: lr 1e-4. Trial 4: patch size 4 with the best of these learning rates. 
+
+---
+
+# Milestone 2 predictions: Adam learning-rate study on the small ResNet (member 3: Tarek)
+
+Written on Sun 27/12/2026, before any Adam run. The team moved the optimiser study from the supervised baseline to the small ResNet, so this replaces my earlier Adam prediction, which was never run. Member 1's AdamW ResNet results were already in the repository.
+
+Setup: configs/resnet_small.yaml. Only the optimiser changes: Adam with learning rates 3e-4, 1e-3 and 3e-3 (log-spaced around the best AdamW value).
+
+1. I expect 1e-3 to give the highest VAL macro-F1.
+   Why: it was the best of the three AdamW learning rates on this model.
+2. I expect the best Adam VAL macro-F1 to be 89-92%.
+   Why: with weight decay as small as 1e-5, Adam should behave much like AdamW, which reached 91.15%.
 
 1. I expect the ViT **not** to beat the small ResNet on VAL macro-F1. I expect 70-80%.
    Why: a ViT has no convolutional bias for locality, and 11,700 training images are few for training it from scratch.
