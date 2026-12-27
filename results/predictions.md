@@ -147,4 +147,19 @@ Reason: it is much deeper, so it may overfit the 11,700 training images.
 ## SGD with Nesterov momentum (0.9), learning rates 0.01 / 0.03 / 0.1
 Prediction: **0.01** will give the best VAL macro-F1.
 Reason: smaller steps give a quieter and more stable training.
-The range is log-spaced (about a factor of 3 between values).
+The range is log-spaced (about a factor of 3 between values). 
+
+---
+
+# Milestone 2 predictions: Vision Transformer (member 3: Tarek)
+
+Written on Sun 27/12/2026, before any ViT run. Teammates' ResNet and MobileNetV2 results were already in the repository.
+
+Setup: ViT from scratch (8x8 patches, width 192, depth 6, 3 heads, about 2.7 M parameters), configs/vit_small.yaml. At most 4 trials. Trial 1: lr 3e-4. Trial 2: lr 1e-3. Trial 3: lr 1e-4. Trial 4: patch size 4 with the best of these learning rates.
+
+1. I expect the ViT **not** to beat the small ResNet on VAL macro-F1. I expect 70-80%.
+   Why: a ViT has no convolutional bias for locality, and 11,700 training images are few for training it from scratch.
+2. I expect lr 3e-4 to be the best of the three learning rates.
+   Why: transformers often become unstable at 1e-3, and 1e-4 may be too slow for 5000 steps.
+3. I expect patch size 4 to do slightly better than patch size 8 but train more slowly.
+   Why: it keeps finer detail but gives four times more tokens.
