@@ -37,6 +37,7 @@ for label, pattern in MODELS:
         "parameters": m["parameters"],
         "train_time_s": f"{best['train_time_s']:.1f}",
         "peak_gpu_mb": f"{best['peak_mem_mb']:.0f}",
+        "inference_ms": m.get("inference_ms_per_image", ""),
     })
 
 with open("results/classification/final_test_results.csv") as f:

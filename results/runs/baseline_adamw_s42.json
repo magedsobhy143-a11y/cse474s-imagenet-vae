@@ -293,7 +293,10 @@
     "val_acc": 0.7915384615384615,
     "val_macro_f1": 0.7918017896324905,
     "checkpoint": "/content/drive/MyDrive/CSE474s_member1/baseline_adamw_s42_best.pt",
-    "checkpoint_sha256": "c8885f25c7aacb7de69d4bb22e5ce1fdbda78d0f40cf5384efbaebc152c9f7de"
+    "checkpoint_sha256": "c8885f25c7aacb7de69d4bb22e5ce1fdbda78d0f40cf5384efbaebc152c9f7de",
+    "test_acc": 0.764,
+    "test_macro_f1": 0.7644772959655628,
+    "inference_ms_per_image": 0.0255
   },
   "status": "done",
   "sessions": 1,
