@@ -169,6 +169,17 @@ Setup: configs/resnet_small.yaml. Only the optimiser changes: Adam with learning
    Why: it was the best of the three AdamW learning rates on this model.
 2. I expect the best Adam VAL macro-F1 to be 89-92%.
    Why: with weight decay as small as 1e-5, Adam should behave much like AdamW, which reached 91.15%.
+   
+---
+
+# Milestone 2 predictions: step 5, generated images with 10% labels (member 3: Tarek)
+
+Written on Sun 27/12/2026, before the six step 5 runs. I had seen a 200-step smoke test (seed 42) in which ratio 1 was lower than ratio 0.
+
+Setup: small ResNet with the best optimiser setting, 1,170 real images, ratio 0 vs. ratio 1 (1,170 VAE images, class-conditional Gaussians fitted on the 10% only), 3 seeds each, same number of steps.
+
+1. I expect ratio 1 **not** to improve mean VAL macro-F1 by more than the standard deviation; it may be slightly worse.
+   Why: the generator is fitted on the same 1,170 labelled images, so it adds little new information, and VAE images are blurry.
 
 1. I expect the ViT **not** to beat the small ResNet on VAL macro-F1. I expect 70-80%.
    Why: a ViT has no convolutional bias for locality, and 11,700 training images are few for training it from scratch.
