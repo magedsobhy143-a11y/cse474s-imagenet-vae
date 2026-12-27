@@ -1,0 +1,45 @@
+{
+  "run_id": "sgd_lr0.1_s42",
+  "member": "Hamed Emad",
+  "config": {
+    "seed": 42,
+    "model": {
+      "name": "supervised_baseline",
+      "latent": 256,
+      "num_classes": 10
+    },
+    "optimizer": {
+      "name": "sgd_nesterov",
+      "lr": 0.1,
+      "weight_decay": 1e-05,
+      "momentum": 0.9
+    },
+    "train": {
+      "batch_size": 64,
+      "max_steps": 5000,
+      "eval_every": 100,
+      "patience": 10,
+      "min_delta": 0.0001,
+      "schedule": "constant"
+    },
+    "augment": {
+      "crop_pad": 4,
+      "hflip": true,
+      "jitter": 0.1
+    },
+    "subset": null
+  },
+  "seed": 42,
+  "train_time_s": 0.8939526081085205,
+  "peak_mem_mb": 235.85693359375,
+  "metrics": {
+    "parameters": 2791338,
+    "error": "RuntimeError('loss diverged at step 26')",
+    "history": [],
+    "steps": 26
+  },
+  "status": "failed",
+  "sessions": 1,
+  "commit": "9301a9e14d0a7bf320489094ad5d72612bae664b",
+  "gpu": "Tesla T4"
+}
