@@ -131,7 +131,17 @@ Written on Sun 27/12/2026, before any training run of member 1. Teammates' Mobil
 
 ## Small ResNet vs. M1 Supervised Baseline
 Prediction: the small ResNet (about 2.8 M parameters, from scratch) will **not** beat the
-Supervised Baseline on VAL macro-F1.
+Supervised Baseline on VAL macro-F1. 
+# Milestone 2 predictions: Adam learning-rate study (member 3: Tarek)
+
+Written on Sun 27/12/2026, before any Adam run. Teammates' AdamW, RMSprop and SGD results were already in the repository.
+
+Setup: supervised baseline with configs/supervised_baseline.yaml. Only the optimiser changes: Adam with learning rates 1e-4, 3e-4 and 1e-3 (log-spaced).
+
+1. I expect 3e-4 to give the highest VAL macro-F1.
+   Why: 1e-4 may be too slow and 1e-3 may give noisier updates.
+2. I expect the best Adam VAL macro-F1 to be 78-83%.
+   Why: Adam adds momentum to RMSprop-style scaling, and RMSprop reached about 78-80%.
 Reason: it is much deeper, so it may overfit the 11,700 training images.
 
 ## SGD with Nesterov momentum (0.9), learning rates 0.01 / 0.03 / 0.1
