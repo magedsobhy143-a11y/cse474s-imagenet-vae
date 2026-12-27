@@ -212,3 +212,38 @@ def _mobilenet_v2_small(cfg):
         width_mult=cfg.get("width_mult", 0.5),
         dropout=cfg.get("dropout", 0.2),
     )
+
+
+class SmallViT(nn.Module):
+    """ViT from scratch: patches, class token, learned positions, encoder."""
+
+    def __init__(self, patch=8, dim=192, depth=6, heads=3, mlp_ratio=4,
+                 dropout=0.1, num_classes=10, image_size=64):
+        super().__init__()
+        self.patch_embed = nn.Conv2d(3, dim, patch, patch)
+        n = (image_size // patch) ** 2
+        self.cls = nn.Parameter(torch.zeros(1, 1, dim))
+        self.pos = nn.Parameter(torch.zeros(1, n + 1, dim))
+        nn.init.trunc_normal_(self.cls, std=0.02)
+        nn.init.trunc_normal_(self.pos, std=0.02)
+        layer = nn.TransformerEncoderLayer(
+            dim, heads, dim * mlp_ratio, dropout, activation="gelu",
+            batch_first=True, norm_first=True)
+        self.encoder = nn.TransformerEncoder(
+            layer, depth, enable_nested_tensor=False)
+        self.norm = nn.LayerNorm(dim)
+        self.fc = nn.Linear(dim, num_classes)
+
+    def forward(self, x):
+        h = self.patch_embed((x - 0.5) / 0.5)    # (N, dim, 8, 8)
+        h = h.flatten(2).transpose(1, 2)         # (N, 64, dim)
+        h = torch.cat([self.cls.expand(len(x), -1, -1), h], dim=1)
+        h = self.encoder(h + self.pos)
+        return self.fc(self.norm(h[:, 0]))       # class token only
+
+
+@register("vit_small")
+def _vit_small(cfg):
+    keys = ("patch", "dim", "depth", "heads", "mlp_ratio", "dropout",
+            "num_classes")
+    return SmallViT(**{k: cfg[k] for k in keys if k in cfg})
