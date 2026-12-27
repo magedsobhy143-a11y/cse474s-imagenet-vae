@@ -1,0 +1,7 @@
+model,run_id,trials,val_acc,val_macro_f1,test_acc,test_macro_f1,parameters,train_time_s,peak_gpu_mb
+Small ResNet,resnet_t1_s42,3,91.15,91.15,,,2797610,534.6,1128
+Small MobileNetV2,mobilenetv2_member2_trial04,4,87.38,87.47,,,89546,104.9,807
+Small ViT,vit_t4_s42,4,79.15,79.08,,,2730442,979.3,1639
+M1 Supervised Baseline,baseline_adamw_s42,1,79.15,79.18,,,2791338,38.8,311
+M1 Fine-tuned Encoder,finetuned_adamw_s42,1,80.77,80.59,,,2791338,55.1,311
+"ResNet-18 (ImageNet pretrained, M1)",,,,,97.80,97.79,,,
