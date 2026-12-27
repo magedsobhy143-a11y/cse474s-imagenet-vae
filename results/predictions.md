@@ -103,11 +103,11 @@ Author: Nouran Abdelmonem Shahin. Written on 2026-12-26, before any Member 5 tra
 4. Training stability is expected to depend strongly on balancing the generator and discriminator updates and their loss contributions.
 
 ### NAdam learning-rate study
-The three learning rates will be tested on a logarithmic scale: 1e-4, 1e-3, and 1e-2.
+The three learning rates will match Member 3's Adam study for a fair optimizer comparison: 3e-4, 1e-3, and 3e-3.
 
 1. The intermediate learning rate (1e-3) is expected to provide the best balance between convergence speed and stability.
-2. The smallest learning rate (1e-4) is expected to converge more slowly.
-3. The largest learning rate (1e-2) is expected to be more prone to unstable updates or failure to converge.
+2. The smallest learning rate (3e-4) is expected to converge more slowly.
+3. The largest learning rate (3e-3) is expected to be more prone to unstable updates or validation instability.
 
 These are hypotheses and will be evaluated using validation results and recorded training behavior. Failed and unstable runs will also be documented.
 
