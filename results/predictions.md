@@ -122,3 +122,19 @@ Learning rates 1e-4, 3e-4 and 1e-3; other RMSprop settings are the PyTorch defau
    Why: it is a middle ground: 1e-4 is stable but slow, 1e-3 is faster but may oscillate.
 2. I expect the best RMSprop VAL macro-F1 to be 75-80%.
    Why: more training steps and stronger augmentation than in Milestone 1 (72.5%).
+
+---
+
+# Milestone 2 predictions: residual classifier and SGD (member 1: Hamed Emad)
+
+Written on Sun 27/12/2026, before any training run of member 1. Teammates' MobileNetV2 and RMSprop results were already in the repository.
+
+## Small ResNet vs. M1 Supervised Baseline
+Prediction: the small ResNet (about 2.8 M parameters, from scratch) will **not** beat the
+Supervised Baseline on VAL macro-F1.
+Reason: it is much deeper, so it may overfit the 11,700 training images.
+
+## SGD with Nesterov momentum (0.9), learning rates 0.01 / 0.03 / 0.1
+Prediction: **0.01** will give the best VAL macro-F1.
+Reason: smaller steps give a quieter and more stable training.
+The range is log-spaced (about a factor of 3 between values).
