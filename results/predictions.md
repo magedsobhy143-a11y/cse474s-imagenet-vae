@@ -90,3 +90,35 @@ Prediction:
 - A learning rate of 1e-3 will do better than 1e-4.
 
 Why: depthwise separable convolutions need far fewer weights, and skip connections help training. However, 2000 steps is only about 11 epochs, and flipping is weak augmentation, so I do not expect a large gain in accuracy.
+
+---
+
+# Milestone 2 - Step 3: Image generation (predictions)
+
+Author: Maged Sobhy (member 4). Written on 2026-12-26, before running any generation.
+
+1. N(0, I) vs. a Gaussian fitted to the TRAIN latent means: I expect about the same FID.
+   Why: the VAE was trained with a KL term (beta = 1) that pulls the latent codes towards N(0, I).
+2. Classifier agreement of class-conditional samples: I expect 30-50%.
+   Why: VAE samples are blurry and the classes overlap in latent space, but colour and
+   background should still identify some classes (chance is 10%).
+3. Per class: highest agreement for agaric and snow leopard, lowest for garter snake and kit fox.
+   Why: the latent space mainly encodes colour and background. (Class ranking suggested by
+   an AI tool and accepted by me.)
+4. VAE vs. VAE-GAN: I expect the VAE-GAN to have a lower FID and a higher reconstruction MSE.
+   Why: the adversarial loss favours sharper, more realistic images over pixel-wise accuracy.
+
+---
+
+# Milestone 2 - Step 2: Optimiser study, RMSprop (predictions)
+
+Author: Maged Sobhy (member 4). Written on 2026-12-26, before running any RMSprop run.
+
+Setup: Milestone 1 supervised baseline with the shared config configs/supervised_baseline.yaml
+(batch 64, at most 5000 steps, random crop, flip and colour jitter). Only the optimiser changes.
+Learning rates 1e-4, 3e-4 and 1e-3; other RMSprop settings are the PyTorch defaults.
+
+1. I expect 3e-4 to give the highest VAL macro-F1.
+   Why: it is a middle ground: 1e-4 is stable but slow, 1e-3 is faster but may oscillate.
+2. I expect the best RMSprop VAL macro-F1 to be 75-80%.
+   Why: more training steps and stronger augmentation than in Milestone 1 (72.5%).
