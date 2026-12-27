@@ -1,0 +1,72 @@
+{
+  "run_id": "step5_smoke_r0_s42",
+  "member": "Tarek Elsawy",
+  "config": {
+    "seed": 42,
+    "model": {
+      "name": "resnet_small",
+      "width": 32,
+      "blocks": 2,
+      "num_classes": 10,
+      "dropout": 0.0
+    },
+    "optimizer": {
+      "name": "adamw",
+      "lr": 0.001,
+      "weight_decay": 1e-05
+    },
+    "train": {
+      "batch_size": 64,
+      "max_steps": 200,
+      "eval_every": 100,
+      "patience": 200,
+      "min_delta": 0.0001,
+      "schedule": "constant"
+    },
+    "augment": {
+      "crop_pad": 4,
+      "hflip": true,
+      "jitter": 0.1
+    },
+    "step5": {
+      "ratio": 0,
+      "n_real": 1170,
+      "n_synthetic": 0,
+      "vae_sha256": null
+    },
+    "subset": null
+  },
+  "seed": 42,
+  "train_time_s": 20.748392820358276,
+  "peak_mem_mb": 1004.18310546875,
+  "metrics": {
+    "parameters": 2797610,
+    "history": [
+      {
+        "step": 100,
+        "train_loss": 1.6767297649383546,
+        "val_loss": 1.6355046173242422,
+        "val_acc": 0.4584615384615385,
+        "val_macro_f1": 0.4331889280496761
+      },
+      {
+        "step": 200,
+        "train_loss": 1.203137501478195,
+        "val_loss": 1.2288153597024771,
+        "val_acc": 0.5815384615384616,
+        "val_macro_f1": 0.5718918630721944
+      }
+    ],
+    "steps": 200,
+    "best_step": 200,
+    "val_loss": 1.2288153597024771,
+    "val_acc": 0.5815384615384616,
+    "val_macro_f1": 0.5718918630721944,
+    "checkpoint": "/content/drive/MyDrive/T13_member3_ckpt/step5_smoke_r0_s42_best.pt",
+    "checkpoint_sha256": "0f1b9b89ca3942eff4e2338b51162f5c80c63a9b8e9a3ce0ee7eec0d127db9a2"
+  },
+  "status": "done",
+  "sessions": 1,
+  "commit": "e7fd2f7406ae1e0c127520e3e0db7fbd3e5598e5",
+  "gpu": "Tesla T4"
+}
