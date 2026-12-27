@@ -1,6 +1,6 @@
-Optimizer,Best Learning Rate,Validation Accuracy (%),Validation Macro-F1 (%),Best Step,Steps to First Reach 90% Validation Accuracy
-SGD,0.03,91.23,91.23,4700,3700
-Adam,0.001,90.38,90.40,4600,Not recorded
-AdamW,0.001,91.15,91.15,3700,Not recorded
-RMSprop,0.0003,90.00,89.93,3800,Not recorded
-NAdam,0.0003,90.92,90.90,3400,Not recorded
+Optimizer,Best Learning Rate,Validation Accuracy (%),Validation Macro-F1 (%),Best Step,Steps to First Reach 90% Validation Accuracy,Validation Accuracy Mean ± Std (%),Validation Macro-F1 Mean ± Std (%),Training Time Mean ± Std (s)
+SGD,0.03,91.23,91.23,4700,3700,91.15 ± 0.08,91.15 ± 0.07,452.99 ± 26.72
+Adam,0.001,90.38,90.40,4600,Not recorded,Not measured,Not measured,Not measured
+AdamW,0.001,91.15,91.15,3700,Not recorded,Not measured,Not measured,Not measured
+RMSprop,0.0003,90.00,89.93,3800,Not recorded,Not measured,Not measured,Not measured
+NAdam,0.0003,90.92,90.90,3400,Not recorded,Not measured,Not measured,Not measured
