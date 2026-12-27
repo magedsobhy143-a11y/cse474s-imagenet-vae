@@ -1,0 +1,4 @@
+run_id,seed,status,optimizer,learning_rate,momentum,weight_decay,model,parameters,best_step,steps,val_accuracy,val_macro_f1,training_time_s,peak_gpu_memory_mb
+sgd_resnet_lr0.03_s42,42,done,SGD Nesterov,0.03,0.9,1e-05,resnet_small,2797610,4700,5000,0.9123076923076923,0.9123011687846642,481.73244309425354,948.01904296875
+sgd_resnet_lr0.03_s123,123,done,SGD Nesterov,0.03,0.9,1e-05,resnet_small,2797610,3700,4700,0.9115384615384615,0.9112744415440108,448.3262162208557,948.01904296875
+sgd_resnet_lr0.03_s2026,2026,done,SGD Nesterov,0.03,0.9,1e-05,resnet_small,2797610,3500,4500,0.9107692307692308,0.9110587769816636,428.9088354110718,948.01904296875
