@@ -393,7 +393,9 @@
     "val_acc": 0.9123076923076923,
     "val_macro_f1": 0.9123011687846642,
     "checkpoint": "/kaggle/working/member5_nadam_checkpoints/sgd_resnet_lr0.03_s42_best.pt",
-    "checkpoint_sha256": "4e372905c92f9e814fb56098ee616a36776d8271411ccb9a7b96671be9f283fc"
+    "checkpoint_sha256": "4e372905c92f9e814fb56098ee616a36776d8271411ccb9a7b96671be9f283fc",
+    "test_acc": 0.898,
+    "test_macro_f1": 0.8985664832770951
   },
   "status": "done",
   "sessions": 1,
