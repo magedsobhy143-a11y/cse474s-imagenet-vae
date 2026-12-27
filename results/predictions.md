@@ -131,7 +131,7 @@ Written on Sun 27/12/2026, before any training run of member 1. Teammates' Mobil
 
 ## Small ResNet vs. M1 Supervised Baseline
 Prediction: the small ResNet (about 2.8 M parameters, from scratch) will **not** beat the
-Supervised Baseline on VAL macro-F1.
+Supervised Baseline on VAL macro-F1. 
 Reason: it is much deeper, so it may overfit the 11,700 training images.
 
 ## SGD with Nesterov momentum (0.9), learning rates 0.01 / 0.03 / 0.1
@@ -139,6 +139,57 @@ Prediction: **0.01** will give the best VAL macro-F1.
 Reason: smaller steps give a quieter and more stable training.
 The range is log-spaced (about a factor of 3 between values).
 
+---
+
+# Milestone 2 predictions: Adam learning-rate study (member 3: Tarek)
+
+Written on Sun 27/12/2026, before any Adam run. Teammates' AdamW, RMSprop and SGD results were already in the repository.
+
+Setup: supervised baseline with configs/supervised_baseline.yaml. Only the optimiser changes: Adam with learning rates 1e-4, 3e-4 and 1e-3 (log-spaced).
+
+1. I expect 3e-4 to give the highest VAL macro-F1.
+   Why: 1e-4 may be too slow and 1e-3 may give noisier updates.
+2. I expect the best Adam VAL macro-F1 to be 78-83%.
+   Why: Adam adds momentum to RMSprop-style scaling, and RMSprop reached about 78-80%.
+
+---
+
+# Milestone 2 predictions: Vision Transformer (member 3: Tarek)
+
+Written on Sun 27/12/2026, before any ViT run. Teammates' ResNet and MobileNetV2 results were already in the repository.
+
+Setup: ViT from scratch (8x8 patches, width 192, depth 6, 3 heads, about 2.7 M parameters), configs/vit_small.yaml. At most 4 trials. Trial 1: lr 3e-4. Trial 2: lr 1e-3. Trial 3: lr 1e-4. Trial 4: patch size 4 with the best of these learning rates.
+
+1. I expect the ViT **not** to beat the small ResNet on VAL macro-F1. I expect 70-80%.
+   Why: a ViT has no convolutional bias for locality, and 11,700 training images are few for training it from scratch.
+2. I expect lr 3e-4 to be the best of the three learning rates.
+   Why: transformers often become unstable at 1e-3, and 1e-4 may be too slow for 5000 steps.
+3. I expect patch size 4 to do slightly better than patch size 8 but train more slowly.
+   Why: it keeps finer detail but gives four times more tokens.
+
+---
+
+# Milestone 2 predictions: Adam learning-rate study on the small ResNet (member 3: Tarek)
+
+Written on Sun 27/12/2026, before any Adam run. The team moved the optimiser study from the supervised baseline to the small ResNet, so this replaces my earlier Adam prediction, which was never run. Member 1's AdamW ResNet results were already in the repository.
+
+Setup: configs/resnet_small.yaml. Only the optimiser changes: Adam with learning rates 3e-4, 1e-3 and 3e-3 (log-spaced around the best AdamW value).
+
+1. I expect 1e-3 to give the highest VAL macro-F1.
+   Why: it was the best of the three AdamW learning rates on this model.
+2. I expect the best Adam VAL macro-F1 to be 89-92%.
+   Why: with weight decay as small as 1e-5, Adam should behave much like AdamW, which reached 91.15%.
+
+---
+
+# Milestone 2 predictions: step 5, generated images with 10% labels (member 3: Tarek)
+
+Written on Sun 27/12/2026, before the six step 5 runs. I had seen a 200-step smoke test (seed 42) in which ratio 1 was lower than ratio 0.
+
+Setup: small ResNet with the best optimiser setting, 1,170 real images, ratio 0 vs. ratio 1 (1,170 VAE images, class-conditional Gaussians fitted on the 10% only), 3 seeds each, same number of steps.
+
+1. I expect ratio 1 **not** to improve mean VAL macro-F1 by more than the standard deviation; it may be slightly worse.
+   Why: the generator is fitted on the same 1,170 labelled images, so it adds little new information, and VAE images are blurry.
 
 ---
 
