@@ -138,3 +138,20 @@ Reason: it is much deeper, so it may overfit the 11,700 training images.
 Prediction: **0.01** will give the best VAL macro-F1.
 Reason: smaller steps give a quieter and more stable training.
 The range is log-spaced (about a factor of 3 between values).
+
+
+---
+
+# Milestone 2 predictions: RMSprop on the small ResNet (member 4: Maged Sobhy)
+
+Written on 27/12/2026, before any RMSprop run on the ResNet. Teammates' AdamW and
+Adam ResNet results were already known.
+
+Setup: configs/resnet_small.yaml, learning rates 1e-4, 3e-4 and 1e-3. Only the
+optimiser changes.
+
+1. Best learning rate: 3e-4
+2. Best VAL macro-F1 range: 85-95%
+
+Why: 3e-4 is the middle value: 1e-4 may learn too slowly within the step budget and
+1e-3 may be noisier. The ResNet already reached about 88-91% with AdamW and Adam.
