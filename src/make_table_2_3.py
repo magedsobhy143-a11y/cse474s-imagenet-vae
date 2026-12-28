@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-CLF = "rmsprop_lr1e-4_s42"
+CLF = "sgd_resnet_lr0.03_s42"
 KINDS = {"prior": "N(0, I)", "gaussian": "fitted Gaussian",
          "class": "class-conditional"}
 
